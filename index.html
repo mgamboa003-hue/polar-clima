@@ -58,7 +58,9 @@ p{margin:0}a{color:inherit}
 <style>
 .story{position:relative}
 .anim .story{height:560vh}
-.stage{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:var(--cream)}
+.stage{position:relative;height:100vh;height:100lvh;min-height:600px;overflow:hidden;color:var(--cream);--bar:0px;background:#2e2521}
+@supports (height:100lvh){.stage{--bar:calc(100lvh - 100svh)}}
+.story{background:#2e2521}
 .anim .stage{position:sticky;top:0}
 .sc{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;background:#c98a4e}
 #winter{background:#5b6670}
@@ -79,13 +81,13 @@ p{margin:0}a{color:inherit}
 .read .v.in{font-size:68px;margin-bottom:12px}
 .read .st{display:flex;align-items:center;gap:8px;font-size:13px;border-top:1px solid rgba(252,246,236,.22);padding-top:12px}
 .read .st i{width:8px;height:8px;border-radius:9999px;background:#9a8f86;transition:background .4s}
-.caps{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(28px,7vh,72px)}
+.caps{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:calc(var(--bar) + clamp(28px,7vh,72px))}
 .cap{position:absolute;left:0;bottom:0;max-width:760px}
 .cap .lab{max-width:300px;margin-bottom:16px;opacity:.9}
 .cap h2{font-size:clamp(56px,10.5vw,150px);line-height:.88;letter-spacing:-.05em}
 .cap h2 b{font:inherit;font-family:'Azeret Mono',monospace;letter-spacing:-.1em}
 .cap p{margin-top:18px;font-size:clamp(16px,1.5vw,19px);line-height:1.4;max-width:480px;opacity:.92}
-.fin{position:absolute;inset:auto max(4vw,16px) clamp(24px,6vh,64px);display:flex;flex-direction:column;gap:24px}
+.fin{position:absolute;inset:auto max(4vw,16px) calc(var(--bar) + clamp(24px,6vh,64px));display:flex;flex-direction:column;gap:24px}
 .fin .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .fin h2{font-size:clamp(44px,7vw,100px);line-height:.9;letter-spacing:-.05em}
 .bens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -94,7 +96,7 @@ p{margin:0}a{color:inherit}
 .ben h3{font-size:19px;letter-spacing:-.01em}
 .ben p{font-size:14px;line-height:1.4;opacity:.85}
 .anim .fin .top,.anim .ben{opacity:0}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85}
+.hint{position:absolute;left:50%;bottom:calc(var(--bar) + 22px);transform:translateX(-50%);font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85}
 .hint i{width:1px;height:38px;background:linear-gradient(currentColor,transparent);animation:hint 1.8s ease-in-out infinite}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .no-anim .hint{display:none}
