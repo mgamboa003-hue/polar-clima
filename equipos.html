@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipos · Polar Clima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Catálogo de equipos — mismo sistema que index.html (AYOCIN: crema + espresso, Manrope + Azeret Mono, vidrio translúcido) */
+:root{color-scheme:light;--cream:#fcf6ec;--ink:#2e2521;--rule:#d3ccc3;--sand:#f4e8d7;--day:#fdf0c7;--peach:#fdc6b3;--soft:#6b5e56}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.pill{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:10px 56px 10px 20px;border-radius:20px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:500 14px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pill::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-52%);font-size:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pill:hover::after{transform:translate(5px,-52%)}.pill:active{transform:scale(.97)}
+.pill.ghost{background:transparent;color:var(--ink)}
+.glass{background:rgba(252,246,236,.55);border:1px solid rgba(255,255,255,.75);border-radius:10px;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.orb{position:fixed;border-radius:9999px;filter:blur(90px);pointer-events:none;z-index:-1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb" style="width:560px;height:560px;right:-160px;top:-80px;background:#fdc6b3;opacity:.75"></div>
+<div class="orb" style="width:520px;height:520px;left:-180px;bottom:-120px;background:#fdf0c7"></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:40;background:rgba(252,246,236,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(46,37,33,.1)}
+.nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;text-decoration:none}
+.links{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+.links a{text-decoration:none}.links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:900px){.links{display:none}.nav .pill{margin-left:auto}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 1v20M2.3 6l17.4 10M19.7 6 2.3 16"/><circle cx="11" cy="11" r="3"/></svg>Polar Clima</a>
+  <div class="links"><a href="index.html#servicios">Servicios</a><a href="equipos.html" aria-current="page">Equipos</a><a href="index.html#planes">Planes</a><a href="index.html#faq">Preguntas</a></div>
+  <a class="pill" href="index.html#reservar">Reservar hora</a>
+</div></nav>
+
+<style>
+.head{padding-top:clamp(48px,7vw,96px);padding-bottom:28px}
+.crumb{font-size:13px;font-weight:500;color:var(--soft);text-decoration:none}
+.head h1{font-size:clamp(48px,8vw,110px);letter-spacing:-.05em;line-height:.9;margin-top:18px;animation:pin .9s cubic-bezier(.2,.8,.2,1)}
+.head p{margin-top:18px;max-width:560px;font-size:17px;color:var(--soft);animation:pin .9s .08s cubic-bezier(.2,.8,.2,1) both}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(20px,3vw,32px);margin-top:36px;animation:pin .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.calc label{font-size:14px;font-weight:500}
+.calc input[type=range]{width:100%;accent-color:var(--ink);height:44px}
+.m2{font:500 40px 'Azeret Mono',monospace;letter-spacing:-.07em}
+.rec{display:flex;flex-direction:column;gap:6px}
+.rec b{font:500 clamp(36px,4.4vw,56px)/1 'Azeret Mono',monospace;letter-spacing:-.08em;white-space:nowrap}
+.rec small{font-size:13px;color:var(--soft)}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="wrap head">
+  <a class="crumb" href="index.html">← Volver al inicio</a>
+  <h1>Catálogo de equipos</h1>
+  <p>Splits inverter frío/calor con instalación estándar incluida. Si no sabes qué capacidad necesitas, parte por los m² de la pieza.</p>
+  <div class="calc glass">
+    <div><label for="m2">¿Cuántos m² tiene la pieza?</label><div class="m2" id="m2v">18 m²</div><input type="range" id="m2" min="8" max="60" step="1" value="18"></div>
+    <div class="rec"><small>Capacidad recomendada</small><b id="recB">12.000 BTU</b><small>Referencial. Si la pieza recibe mucho sol, es cocina o tiene techo alto, conviene un tamaño más.</small></div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:68px;z-index:20;padding:12px 0;background:rgba(252,246,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(46,37,33,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.fgroup{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.fgroup::-webkit-scrollbar{display:none}
+.fgroup>span{font-size:13px;font-weight:500;color:var(--soft);margin-right:4px;white-space:nowrap}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--rule);background:rgba(252,246,236,.7);color:var(--ink);font:500 14px Manrope,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.count{margin-left:auto;font-size:13px;color:var(--soft)}
+@media(max-width:700px){.bar .wrap{flex-direction:column;align-items:stretch}.count{margin-left:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:28px 0 80px}
+.eq{display:flex;flex-direction:column;overflow:hidden;animation:pin .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.eq:hover{transform:translateY(-5px)}
+.eq.is-rec{outline:2px solid var(--ink);outline-offset:-2px}
+.ph{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(160deg,#fbf3e7,#ecdfcd);padding:9%}
+.ph img.u{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.eq:hover .ph img.u{transform:scale(1.05)}
+.ph img.l{position:absolute;right:14px;bottom:12px;height:16px;width:auto;filter:grayscale(1);opacity:.6}
+.tag{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:9999px;background:rgba(46,37,33,.88);color:var(--cream);font-size:12px;font-weight:500}
+.bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.br{font-size:13px;font-weight:500;color:var(--soft)}
+.bd h3{font-size:24px;letter-spacing:-.02em}
+.bd ul{list-style:none;margin:0;padding:0;font-size:14px}
+.bd li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--rule)}
+.bd li span:last-child{font-weight:500;text-align:right}
+.pr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:8px}
+.pr b{font:500 26px 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap}
+.pr small{display:block;font-size:12px;color:var(--soft)}
+.empty{grid-column:1/-1;padding:48px;text-align:center;color:var(--soft)}
+.note{font-size:12px;color:var(--soft);padding-bottom:40px}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="fgroup" id="fBrand"></div>
+  <div class="fgroup" id="fCap"></div>
+  <span class="count" id="count"></span>
+</div></div>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="note">Precios de ejemplo para la demo, equipo más instalación estándar, IVA incluido. Las fotos son referenciales de cada marca.</p>
+</main>
+
+<style>
+.foot{background:var(--ink);color:var(--cream);padding:40px 0}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot p{font-size:14px;opacity:.8}
+.foot .pill{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.wafab{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:100%;background:var(--ink);border:1px solid rgba(252,246,236,.5);display:grid;place-items:center}
+</style>
+<footer class="foot"><div class="wrap"><p>¿Dudas con la capacidad? Escríbenos y te ayudamos a elegir.</p><a class="pill" href="index.html#reservar">Reservar visita técnica</a></div></footer>
+<a class="wafab" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fcf6ec"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script src="equipos-data.js"></script>
+<script>
+{
+const WHATSAPP='56900000000'; // mismo número de ejemplo que index.html
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {MARCAS,CAPS,EQUIPOS,miles,rec}=window.PC_EQ;
+const logo=Object.fromEntries(MARCAS.map(m=>[m.n,m.logo]));
+$('fab').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, quiero cotizar un equipo de aire acondicionado.');
+
+let fB='Todas',fC='Todas',recBtu=12000;
+const h=location.hash.slice(1).toLowerCase();const hb=MARCAS.find(m=>m.n.toLowerCase()===h);if(hb)fB=hb.n;
+
+const chips=(el,lab,arr,cur)=>{el.innerHTML=`<span>${lab}</span>`+['Todas',...arr].map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${typeof v==='number'?miles(v):esc(v)}</button>`).join('')};
+function render(){
+  chips($('fBrand'),'Marca',MARCAS.map(m=>m.n),fB);chips($('fCap'),'BTU',CAPS.map(c=>c.b),fC);
+  const list=EQUIPOS.filter(e=>(fB==='Todas'||e.marca===fB)&&(fC==='Todas'||e.btu===+fC));
+  $('count').textContent=list.length+(list.length===1?' equipo':' equipos');
+  $('grid').innerHTML=list.length?list.map((e,i)=>`<article class="eq glass${e.btu===recBtu?' is-rec':''}" style="animation-delay:${Math.min(i,8)*.04}s">
+    <div class="ph"><img class="u" src="${esc(e.foto)}" alt="Equipo ${esc(e.marca)} ${miles(e.btu)} BTU" loading="lazy"><img class="l" src="${esc(logo[e.marca])}" alt="" loading="lazy">${e.btu===recBtu?'<span class="tag">Recomendado para tu pieza</span>':''}</div>
+    <div class="bd"><span class="br">${esc(e.marca)} · ${esc(e.linea)}</span><h3>${miles(e.btu)} BTU</h3>
+    <ul><li><span>Para piezas de</span><span>${esc(e.m2)}</span></li><li><span>Tecnología</span><span>Inverter</span></li><li><span>Instalación estándar</span><span>Incluida</span></li></ul>
+    <div class="pr"><div><small>Equipo + instalación</small><b>$${miles(e.precio)}</b></div><button type="button" class="pill" data-m="${esc(e.marca)}" data-b="${e.btu}">Cotizar</button></div></div></article>`).join(''):'<p class="empty">No hay equipos con ese filtro.</p>';
+}
+$('fBrand').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fB=b.dataset.v;render()});
+$('fCap').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fC=b.dataset.v;render()});
+function calc(){const m=+$('m2').value;$('m2v').textContent=m+' m²';recBtu=rec(m);$('recB').textContent=m>45?'24.000+ BTU':miles(recBtu)+' BTU'}
+$('m2').addEventListener('input',()=>{calc();fC=String(recBtu);render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;
+  try{localStorage.setItem('pc_pick',JSON.stringify({marca:b.dataset.m,btu:+b.dataset.b}))}catch(err){}
+  location.href='index.html#reservar'});
+calc();render();
+}
+</script>
+</body>
+</html>
