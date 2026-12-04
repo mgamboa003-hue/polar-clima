@@ -101,6 +101,7 @@ p{margin:0}a{color:inherit}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .no-anim .hint{display:none}
 @media(max-width:900px){.bens{grid-template-columns:repeat(2,minmax(0,1fr))}.ben{padding:14px}.ben p{font-size:13px}.ben svg{display:none}}
+@media(max-width:760px){.caps{bottom:calc(var(--bar) + 88px)}.hint{bottom:calc(var(--bar) + 16px)}.hint i{height:28px}.wafab{transition:opacity .4s,transform .3s}.wafab.away{opacity:0;transform:scale(.8);pointer-events:none}}
 @media(max-width:760px){.read{top:auto;bottom:auto;top:calc(clamp(84px,13vh,140px) + 30vw);right:16px;width:150px;padding:14px;transform:none}.read .v{font-size:30px}.read .v.in{font-size:44px}.cap p{max-width:100%}}
 @media(max-height:700px) and (min-width:761px){.ac{width:min(460px,60vw)}.cap h2{font-size:clamp(48px,8vw,110px)}}
 </style>
@@ -658,9 +659,9 @@ async function weather(){
     wxOk=true;wxShow();
   }catch(e){wxOk=false;wxShow()}
 }
-function wxShow(){$('wx').classList.toggle('show',wxOk&&story.getBoundingClientRect().bottom<innerHeight*.5)}
+function wxShow(){const past=story.getBoundingClientRect().bottom<innerHeight*.5;$('wx').classList.toggle('show',wxOk&&past);$('fab').classList.toggle('away',mob&&!past)}
 window.addEventListener('scroll',wxShow,{passive:true});
-weather();setInterval(weather,600000);
+weather();setInterval(weather,600000);wxShow();
 
 // ===== adelanto de equipos (datos en equipos-data.js) =====
 const EQ=window.PC_EQ;
