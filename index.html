@@ -51,7 +51,7 @@ p{margin:0}a{color:inherit}
 </style>
 <nav class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#inicio"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 1v20M2.3 6l17.4 10M19.7 6 2.3 16"/><circle cx="11" cy="11" r="3"/></svg>Polar Clima</a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#equipos">Equipos</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
   <a class="pill" href="#reservar">Reservar hora</a>
 </div></nav>
 
@@ -165,6 +165,31 @@ p{margin:0}a{color:inherit}
 </section>
 
 <style>
+.live{background:var(--day)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:end;margin-top:40px}
+.lcol .lab{margin-bottom:12px}
+.lcol .lnum{margin-top:0;color:var(--ink);font:500 clamp(96px,15vw,200px)/.85 'Azeret Mono',monospace;letter-spacing:-.09em;margin:0;white-space:nowrap}
+.lnum span{font-family:Manrope,sans-serif;letter-spacing:0}
+.lcol p{margin-top:14px;font-size:15px;color:var(--soft)}
+.larrow{font-size:clamp(36px,5vw,64px);padding-bottom:clamp(14px,3vw,36px);opacity:.5}
+.ltop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.lstat{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 14px;border-radius:9999px;border:1px solid var(--ink)}
+.lstat i{width:8px;height:8px;border-radius:9999px;background:#c8bfb6}
+.lstat.on i{background:#e0533a;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.lcol .lnum.lcool{color:#2f6d80}.lcol .lnum.lheat{color:#b4561e}
+@media(max-width:700px){.lgrid{grid-template-columns:minmax(0,1fr)}.larrow{display:none}}
+</style>
+<section class="band live" id="ahora"><div class="wrap">
+  <div class="ltop"><h2 class="split">Hoy en Santiago</h2><span class="lstat" id="lStat"><i></i><span id="lStatTx">Cargando temperatura…</span></span></div>
+  <div class="lgrid">
+    <div class="lcol rv"><div class="lab"><span>Afuera, ahora</span><span id="lTime"></span></div><p class="lnum" id="lOut">—<span>°</span></p><p id="lFeel">Datos de Open-Meteo, se actualizan cada 10 minutos.</p></div>
+    <div class="larrow" aria-hidden="true">→</div>
+    <div class="lcol rv"><div class="lab"><span id="lMode">Con aire acondicionado</span><span>Interior</span></div><p class="lnum" id="lIn">22<span>°</span></p><p id="lMsg">La temperatura que eliges, todo el año.</p></div>
+  </div>
+</div></section>
+
+<style>
 .svc{background:var(--ink);color:var(--cream)}
 .orb{position:absolute;border-radius:9999px;filter:blur(80px);pointer-events:none}
 .svhead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -199,6 +224,60 @@ p{margin:0}a{color:inherit}
       <div class="panel" role="tabpanel" id="panel"></div>
     </div>
     <p class="note">Precios de ejemplo para la demo, IVA incluido. Se ajustan según el equipo y la instalación.</p>
+  </div>
+</section>
+
+<style>
+.cat{background:var(--cream)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(20px,3vw,32px);margin-top:40px}
+.calc label{font-size:14px;font-weight:500}
+.calc input[type=range]{width:100%;accent-color:var(--ink);height:44px}
+.calc .m2{font:500 40px 'Azeret Mono',monospace;letter-spacing:-.07em}
+.calc .rec{display:flex;flex-direction:column;gap:6px}
+.calc .rec b{font:500 clamp(36px,4.4vw,56px)/1 'Azeret Mono',monospace;letter-spacing:-.08em;white-space:nowrap}
+.calc .rec small{font-size:13px;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 24px;margin:32px 0 20px}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fgroup>span{font-size:13px;font-weight:500;color:var(--soft);margin-right:4px}
+.chip2{min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--rule);background:rgba(252,246,236,.6);color:var(--ink);font:500 14px Manrope,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.chip2[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.cgrid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.eq{display:flex;flex-direction:column;overflow:hidden;animation:pin .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.eq:hover{transform:translateY(-5px)}
+.eq.rec{outline:2px solid var(--ink);outline-offset:-2px}
+.eq .ph{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#f4e8d7,#e6d6c1);display:grid;place-items:center;overflow:hidden}
+.eq .ph img{width:100%;height:100%;object-fit:cover}
+.eq .ph svg{width:84%;height:auto}
+.eq .tag{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:9999px;background:rgba(46,37,33,.85);color:var(--cream);font-size:12px;font-weight:500}
+.eq .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.eq .br{font-size:13px;font-weight:500;color:var(--soft)}
+.eq h3{font-size:22px;letter-spacing:-.02em}
+.eq ul{list-style:none;margin:0;padding:0;font-size:14px}
+.eq li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--rule)}
+.eq li span:last-child{font-weight:500;text-align:right}
+.eq .pr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:8px}
+.eq .pr b{font:500 26px 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap}
+.eq .pr small{display:block;font-size:12px;color:var(--soft)}
+.eq .pill{min-height:40px;padding:8px 46px 8px 16px;font-size:14px}
+.eq .pill::after{right:16px}
+.empty{grid-column:1/-1;padding:32px;text-align:center;color:var(--soft)}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cat" id="equipos">
+  <div class="orb" data-par="-100" style="width:500px;height:500px;right:-120px;top:5%;background:#fdc6b3;opacity:.7"></div>
+  <div class="orb" data-par="120" style="width:460px;height:460px;left:-140px;bottom:10%;background:#fdf0c7;opacity:1"></div>
+  <div class="wrap">
+    <div class="svhead"><h2 class="split">Equipos</h2><p class="rv" style="color:var(--soft);opacity:1">Splits inverter frío/calor de las marcas que instalamos. Elige uno y lo cotizamos con instalación incluida.</p></div>
+    <div class="calc glass lt rv">
+      <div><label for="m2">¿Cuántos m² tiene la pieza?</label><div class="m2" id="m2v">18 m²</div><input type="range" id="m2" min="8" max="60" step="1" value="18"></div>
+      <div class="rec"><small>Capacidad recomendada</small><b id="recB">12.000 BTU</b><small>Referencial. Si la pieza recibe mucho sol, es cocina o tiene techo alto, conviene un tamaño más.</small></div>
+    </div>
+    <div class="filters">
+      <div class="fgroup" id="fBrand"><span>Marca</span></div>
+      <div class="fgroup" id="fCap"><span>Capacidad</span></div>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+    <p class="note">Marcas, modelos y precios de ejemplo para la demo. Las imágenes son ilustraciones genéricas: reemplázalas por fotos reales de los equipos.</p>
   </div>
 </section>
 
@@ -601,6 +680,56 @@ $('go').addEventListener('click',()=>{
   renderSlots();
 });
 $('again').addEventListener('click',()=>{st={day:null,slot:null};$('form').reset();$('done').classList.remove('on');$('sumBody').style.display='';renderDays();renderSlots();sum()});
+
+// ===== temperatura en vivo (Open-Meteo, sin clave) =====
+const fmtT=n=>Math.round(n)+'<span>°</span>';
+async function weather(){
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.67&current=temperature_2m,apparent_temperature,relative_humidity_2m&timezone=America%2FSantiago');
+    if(!r.ok)throw 0;const c=(await r.json()).current;const t=+c.temperature_2m;if(!isFinite(t))throw 0;
+    $('lOut').innerHTML=fmtT(t);
+    $('lFeel').textContent=`Sensación térmica ${Math.round(+c.apparent_temperature)}°, humedad ${Math.round(+c.relative_humidity_2m)}%.`;
+    $('lTime').textContent=String(c.time||'').slice(11,16);
+    let tin=22,mode='Modo automático',msg='Afuera está agradable: el equipo solo mantiene la temperatura.',cls='';
+    if(t>=24){tin=22;mode='Enfriando';cls='lcool';msg=`${Math.round(t-tin)}° menos que afuera, sin abrir ventanas.`}
+    else if(t<=17){tin=21;mode='Calefaccionando';cls='lheat';msg=`${Math.round(tin-t)}° más que afuera, sin estufa ni parafina.`}
+    $('lIn').innerHTML=fmtT(tin);$('lIn').className='lnum '+cls;$('lMode').textContent=mode;$('lMsg').textContent=msg;
+    $('lStat').classList.add('on');$('lStatTx').textContent='En vivo';
+  }catch(e){$('lStatTx').textContent='Temperatura no disponible en esta vista';$('lFeel').textContent='Se muestra al publicar la página en internet.'}
+}
+weather();setInterval(weather,600000);
+
+// ===== catálogo de equipos (editar aquí) =====
+// img: ruta a una foto real, por ejemplo 'equipos/samsung-12000.jpg'. Vacío = ilustración genérica.
+const MARCAS=['Samsung','LG','Midea','Gree'];
+const CAPS=[{b:9000,m:'hasta 15 m²',p:349990},{b:12000,m:'15 a 22 m²',p:419990},{b:18000,m:'22 a 32 m²',p:589990},{b:24000,m:'32 a 45 m²',p:749990}];
+const FACT={Samsung:1.08,LG:1.06,Midea:.9,Gree:.94};
+const EQUIPOS=MARCAS.flatMap(m=>CAPS.map(c=>({marca:m,btu:c.b,m2:c.m,precio:Math.round(c.p*FACT[m]/1000)*1000-10,img:''})));
+const miles=n=>n.toLocaleString('es-CL');
+const unitSVG=b=>{const w=[300,330,370,410][[9000,12000,18000,24000].indexOf(b)]||330,x=(440-w)/2;
+  return `<svg viewBox="0 0 440 200" aria-hidden="true"><ellipse cx="220" cy="148" rx="${w/2}" ry="14" fill="#5a4a3d" opacity=".18"/><rect x="${x}" y="50" width="${w}" height="${78+w/30}" rx="18" fill="#fffaf2"/><rect x="${x}" y="50" width="${w}" height="3" rx="1.5" fill="#fff"/><path d="M${x+10} ${110+w/30}h${w-20}v10a9 9 0 0 1-9 9H${x+19}a9 9 0 0 1-9-9Z" fill="#d9cbb8"/><rect x="${x+30}" y="${118+w/30}" width="${w-60}" height="4" rx="2" fill="#8d7b67"/><circle cx="${x+w-40}" cy="82" r="14" fill="#ffe2a6" opacity=".6"/><text x="${x+w-40}" y="87" text-anchor="middle" font-family="Azeret Mono,monospace" font-size="13" fill="#7a5a1e">22°</text></svg>`};
+let fB='Todas',fC='Todas',recBtu=12000;
+const chips=(el,arr,cur,lab)=>{el.innerHTML=`<span>${lab}</span>`+['Todas',...arr].map(v=>`<button type="button" class="chip2" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${typeof v==='number'?miles(v):v}</button>`).join('')};
+function renderCat(){
+  chips($('fBrand'),MARCAS,fB,'Marca');chips($('fCap'),CAPS.map(c=>c.b),fC,'Capacidad (BTU)');
+  const list=EQUIPOS.filter(e=>(fB==='Todas'||e.marca===fB)&&(fC==='Todas'||e.btu===+fC));
+  $('cgrid').innerHTML=list.length?list.map((e,i)=>`<article class="eq glass lt${e.btu===recBtu?' rec':''}" style="animation-delay:${Math.min(i,8)*.05}s">
+    <div class="ph">${e.img?`<img src="${esc(e.img)}" alt="Equipo ${esc(e.marca)} ${miles(e.btu)} BTU" loading="lazy">`:unitSVG(e.btu)}${e.btu===recBtu?'<span class="tag">Recomendado</span>':''}</div>
+    <div class="bd"><span class="br">${esc(e.marca)} · Inverter frío/calor</span><h3>${miles(e.btu)} BTU</h3>
+    <ul><li><span>Para piezas de</span><span>${esc(e.m2)}</span></li><li><span>Tecnología</span><span>Inverter</span></li><li><span>Instalación estándar</span><span>Incluida</span></li></ul>
+    <div class="pr"><div><small>Equipo + instalación</small><b>$${miles(e.precio)}</b></div><button type="button" class="pill" data-eq="${esc(e.marca)}|${e.btu}">Cotizar</button></div></div></article>`).join(''):'<p class="empty">No hay equipos con ese filtro.</p>';
+  if(hasG)ScrollTrigger.refresh();
+}
+$('fBrand').addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;fB=b.dataset.v;renderCat()});
+$('fCap').addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;fC=b.dataset.v;renderCat()});
+function calcRec(){const m=+$('m2').value;$('m2v').textContent=m+' m²';recBtu=m<=15?9000:m<=22?12000:m<=32?18000:24000;$('recB').textContent=(m>45?'24.000+ BTU':miles(recBtu)+' BTU')}
+$('m2').addEventListener('input',()=>{calcRec();fC=String(recBtu);renderCat()});
+$('cgrid').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;const[m,btu]=b.dataset.eq.split('|');
+  const ins=document.querySelector('input[name=svc][value=ins]');ins.checked=true;
+  $('insType').value={9000:'149990',12000:'149990',18000:'179990',24000:'219990'}[btu];
+  const n=$('notes');const line=`Equipo de interés: ${m} ${miles(+btu)} BTU (cotizar equipo + instalación).`;if(!n.value.includes(line))n.value=(n.value?n.value+'\n':'')+line;
+  sum();const t=$('reservar');if(lenis)lenis.scrollTo(t,{offset:-70,duration:1.4});else t.scrollIntoView({behavior:'smooth'})});
+calcRec();renderCat();
 
 renderTabs();renderDays();renderSlots();sum();
 }
