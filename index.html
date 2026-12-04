@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Clima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, sereno, persuasivo — base AYOCIN (refero): crema porcelana + tinta espresso, tipografía monumental
+   IDEA: un termómetro que cuenta una historia: verano de desierto → el aire enfría; invierno helado → el mismo aire calienta
+   PICTURE: escena fija a pantalla completa que cambia con el scroll (desierto → nieve), split al centro soplando frío o calor
+   COLOUR and TYPE: #fcf6ec, #2e2521, arena/durazno para el calor, gris pizarra y nieve para el frío; Manrope 500 + Azeret Mono
+   LAYOUT: historia fija de 5 pantallas, luego bandas de color con tarjetas de vidrio translúcido y la reserva */
+:root{color-scheme:light;--cream:#fcf6ec;--ink:#2e2521;--rule:#d3ccc3;--stone:#cec1b2;--sand:#f4e8d7;--day:#fdf0c7;--peach:#fdc6b3;--soft:#6b5e56;--ice:#e4f4f8;--heat:#ffb067}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}html.lenis,html.lenis body{height:auto}.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,72px)}h3{font-size:clamp(22px,2.4vw,32px)}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{position:relative;padding:clamp(72px,10vw,140px) 0;overflow:hidden}
+.lab{font-size:13px;font-weight:500;display:flex;justify-content:space-between;gap:16px;border-top:1px solid currentColor;padding-top:10px}
+.pill{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:10px 60px 10px 22px;border-radius:20px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:500 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pill::after{content:"→";position:absolute;right:22px;top:50%;transform:translateY(-52%);font-size:17px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pill:hover::after{transform:translate(5px,-52%)}.pill:active{transform:scale(.97)}
+.pill.lt{background:var(--cream);color:var(--ink)}
+.glass{background:rgba(252,246,236,.14);border:1px solid rgba(252,246,236,.28);border-radius:10px;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.glass.dk{background:rgba(46,37,33,.38);border-color:rgba(252,246,236,.18)}
+.glass.lt{background:rgba(252,246,236,.55);border-color:rgba(255,255,255,.7)}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.note{font-size:12px;opacity:.75;margin-top:14px}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:40;color:var(--ink);transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.dk{color:var(--cream)}
+.nav.solid{background:rgba(252,246,236,.72);color:var(--ink);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(46,37,33,.1)}
+.nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;text-decoration:none}
+.links{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+.links a{text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}
+.links a:hover{background-size:100% 1px}
+.nav .pill{min-height:42px;font-size:14px}
+@media(max-width:900px){.links{display:none}.nav .pill{margin-left:auto}}
+</style>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 1v20M2.3 6l17.4 10M19.7 6 2.3 16"/><circle cx="11" cy="11" r="3"/></svg>Polar Clima</a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
+  <a class="pill" href="#reservar">Reservar hora</a>
+</div></nav>
+
+<style>
+.story{position:relative}
+.anim .story{height:560vh}
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:var(--cream)}
+.anim .stage{position:sticky;top:0}
+.sc{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;background:#c98a4e}
+#winter{background:#5b6670}
+.heat{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,150,70,.18),rgba(255,120,40,0) 45%,rgba(120,60,20,.15));mix-blend-mode:multiply;pointer-events:none}
+#winter,#snow,.wash,.air-w,.cap:not(.c1){opacity:0}
+.no-anim #winter,.no-anim .caps{display:none}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wash{position:absolute;inset:0;pointer-events:none}
+.wash.cool{background:radial-gradient(70% 60% at 50% 20%,rgba(228,244,248,.75),rgba(228,244,248,.15) 70%)}
+.wash.warm{background:radial-gradient(70% 60% at 50% 20%,rgba(255,190,120,.55),rgba(255,176,103,.08) 70%)}
+.shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(46,37,33,.62),rgba(46,37,33,0));pointer-events:none}
+.ac{position:absolute;left:50%;top:clamp(84px,13vh,140px);width:min(620px,84vw);transform:translateX(-50%)}
+.air path{stroke-dasharray:3 15;animation:air 2.4s linear infinite}
+@keyframes air{to{stroke-dashoffset:-90}}
+.read{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:220px;padding:20px;color:var(--cream)}
+.read .k{font-size:12px;font-weight:500;opacity:.8;display:flex;justify-content:space-between}
+.read .v{font:500 44px/1 'Azeret Mono',monospace;letter-spacing:-.08em;margin:4px 0 14px}
+.read .v.in{font-size:68px;margin-bottom:12px}
+.read .st{display:flex;align-items:center;gap:8px;font-size:13px;border-top:1px solid rgba(252,246,236,.22);padding-top:12px}
+.read .st i{width:8px;height:8px;border-radius:9999px;background:#9a8f86;transition:background .4s}
+.caps{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(28px,7vh,72px)}
+.cap{position:absolute;left:0;bottom:0;max-width:760px}
+.cap .lab{max-width:300px;margin-bottom:16px;opacity:.9}
+.cap h2{font-size:clamp(56px,10.5vw,150px);line-height:.88;letter-spacing:-.05em}
+.cap h2 b{font:inherit;font-family:'Azeret Mono',monospace;letter-spacing:-.1em}
+.cap p{margin-top:18px;font-size:clamp(16px,1.5vw,19px);line-height:1.4;max-width:480px;opacity:.92}
+.fin{position:absolute;inset:auto max(4vw,16px) clamp(24px,6vh,64px);display:flex;flex-direction:column;gap:24px}
+.fin .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.fin h2{font-size:clamp(44px,7vw,100px);line-height:.9;letter-spacing:-.05em}
+.bens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ben{padding:20px;display:flex;flex-direction:column;gap:10px}
+.ben svg{width:28px;height:28px}
+.ben h3{font-size:19px;letter-spacing:-.01em}
+.ben p{font-size:14px;line-height:1.4;opacity:.85}
+.anim .fin .top,.anim .ben{opacity:0}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85}
+.hint i{width:1px;height:38px;background:linear-gradient(currentColor,transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.no-anim .hint{display:none}
+@media(max-width:900px){.bens{grid-template-columns:repeat(2,minmax(0,1fr))}.ben{padding:14px}.ben p{font-size:13px}.ben svg{display:none}}
+@media(max-width:760px){.read{top:auto;bottom:auto;top:calc(clamp(84px,13vh,140px) + 30vw);right:16px;width:150px;padding:14px;transform:none}.read .v{font-size:30px}.read .v.in{font-size:44px}.cap p{max-width:100%}}
+@media(max-height:700px) and (min-width:761px){.ac{width:min(460px,60vw)}.cap h2{font-size:clamp(48px,8vw,110px)}}
+</style>
+<section class="story" id="inicio">
+ <div class="stage" id="stage">
+  <video class="sc" id="desert" muted playsinline loop autoplay preload="auto" data-v="desierto" aria-hidden="true"></video>
+  <video class="sc" id="winter" muted playsinline loop preload="metadata" data-v="invierno" aria-hidden="true"></video>
+  <div class="heat" aria-hidden="true"></div>
+  <canvas id="snow"></canvas>
+  <div class="wash cool" id="wcool"></div>
+  <div class="wash warm" id="wwarm"></div>
+  <div class="shade"></div>
+
+  <svg class="ac" id="ac" viewBox="0 0 640 380" aria-hidden="true">
+    <defs>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset=".75" stop-color="#efe5d6"/><stop offset="1" stop-color="#d6c7b3"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe2a6" stop-opacity=".3"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient>
+      <filter id="sh" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+      <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+    </defs>
+    <ellipse cx="320" cy="150" rx="300" ry="36" fill="#3a2c22" opacity=".35" filter="url(#sh)"/>
+    <rect x="30" y="20" width="580" height="122" rx="22" fill="url(#body)"/>
+    <rect x="30" y="20" width="580" height="4" rx="2" fill="#fff"/>
+    <path d="M44 118h552v14a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12Z" fill="#cfbfa9"/>
+    <rect x="70" y="126" width="500" height="6" rx="3" fill="#8d7b67"/>
+    <circle cx="520" cy="70" r="66" fill="url(#glow)"/>
+    <text id="acT" x="520" y="80" text-anchor="middle" font-family="Azeret Mono,monospace" font-weight="500" font-size="28" fill="#7a5a1e" letter-spacing="-2">36°</text>
+    <g class="air air-c" id="airC" fill="none" stroke="#e8f8fc" stroke-width="2.2" stroke-linecap="round" filter="url(#soft)">
+      <path d="M110 150c-14 60-60 120-110 170"/><path d="M200 152c-6 66-30 130-70 200" style="animation-delay:-.6s"/><path d="M320 154v210" style="animation-delay:-1.2s"/><path d="M440 152c6 66 30 130 70 200" style="animation-delay:-.3s"/><path d="M530 150c14 60 60 120 110 170" style="animation-delay:-1.7s"/>
+    </g>
+    <g class="air air-w" id="airW" fill="none" stroke="#ffb067" stroke-width="2.4" stroke-linecap="round" filter="url(#soft)">
+      <path d="M110 150c-14 60-60 120-110 170" style="animation-delay:-.4s"/><path d="M200 152c-6 66-30 130-70 200" style="animation-delay:-1s"/><path d="M320 154v210" style="animation-delay:-.2s"/><path d="M440 152c6 66 30 130 70 200" style="animation-delay:-1.5s"/><path d="M530 150c14 60 60 120 110 170" style="animation-delay:-.8s"/>
+    </g>
+  </svg>
+
+  <div class="read glass dk" id="read" aria-live="polite">
+    <div class="k"><span>Afuera</span><span id="ico">☀</span></div>
+    <div class="v" id="tOut">36°</div>
+    <div class="k"><span>Adentro</span></div>
+    <div class="v in" id="tIn">36°</div>
+    <div class="st"><i id="dot"></i><span id="stTx">Equipo apagado</span></div>
+  </div>
+
+  <div class="caps">
+    <div class="cap c1"><div class="lab"><span>Verano</span><span>01</span></div><h2>Afuera, <b>36°</b>.</h2><p>Calor que no deja dormir, trabajar ni descansar. La casa acumula el calor del día y no lo suelta.</p></div>
+    <div class="cap c2"><div class="lab"><span>Con aire acondicionado</span><span>02</span></div><h2>Adentro, <b>22°</b>.</h2><p>Un split bien instalado baja la temperatura en minutos y la mantiene estable todo el día.</p></div>
+    <div class="cap c3"><div class="lab"><span>Invierno</span><span>03</span></div><h2>Afuera, <b>2°</b>.</h2><p>Heladas en la mañana y piezas que no se calientan. La estufa reseca el aire y llena la casa de olor.</p></div>
+    <div class="cap c4"><div class="lab"><span>El mismo equipo</span><span>04</span></div><h2>Adentro, <b>21°</b>.</h2><p>El split invierte su ciclo y entrega calor, sin humo, sin parafina y sin llama dentro de la casa.</p></div>
+  </div>
+
+  <div class="fin" id="fin">
+    <div class="top"><h2>Un equipo.<br>Todo el año.</h2><a class="pill lt" href="#reservar">Reservar instalación</a></div>
+    <div class="bens">
+      <div class="ben glass"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="14" cy="14" r="5"/><path d="M14 2v4M14 22v4M2 14h4M22 14h4"/></svg><h3>Frío y calor</h3><p>Enfría en verano y calefacciona en invierno con el mismo equipo.</p></div>
+      <div class="ben glass"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 3 6 16h7l-1 9 9-13h-7z"/></svg><h3>Calefacción eficiente</h3><p>Un inverter entrega de 3 a 4 kW de calor por cada kW eléctrico que consume.</p></div>
+      <div class="ben glass"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 17A9 9 0 0 1 11 5a9 9 0 1 0 9 12z"/></svg><h3>Duermes mejor</h3><p>Temperatura estable toda la noche y funcionamiento silencioso.</p></div>
+      <div class="ben glass"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10h14a3 3 0 1 0-3-3M3 15h19a3 3 0 1 1-3 3M3 20h9"/></svg><h3>Aire más limpio</h3><p>Filtra polvo y deshumidifica, sin combustión dentro de la casa.</p></div>
+    </div>
+  </div>
+  <div class="hint" id="hint">Desliza<i></i></div>
+ </div>
+</section>
+
+<style>
+.svc{background:var(--ink);color:var(--cream)}
+.orb{position:absolute;border-radius:9999px;filter:blur(80px);pointer-events:none}
+.svhead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.svhead p{max-width:420px;font-size:16px;opacity:.8}
+.svbox{position:relative;margin-top:48px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid rgba(252,246,236,.16)}
+.tab{position:relative;flex:1 0 auto;min-height:56px;padding:10px 24px;border:0;background:transparent;color:var(--cream);font:500 15px Manrope,sans-serif;text-align:left;cursor:pointer;opacity:.6;transition:opacity .3s}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cream);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tab[aria-selected=true]{opacity:1}.tab[aria-selected=true]::after{transform:scaleX(1)}
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.panel .tx{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.panel ul{list-style:none;margin:0;padding:0;font-size:15px}
+.panel li{padding:12px 0;border-top:1px solid rgba(252,246,236,.12);display:flex;gap:12px}
+.panel li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:9999px;background:var(--day)}
+.panel .pr{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.panel .pr small{display:block;font-size:13px;opacity:.7}
+.panel .pr b{font:500 clamp(32px,3.6vw,48px) 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap}
+.panel .vis{display:grid;place-items:center;padding:32px;min-height:340px;border-left:1px solid rgba(252,246,236,.12)}
+.panel .vis svg{width:min(320px,100%);height:auto}
+.panel .tx>*,.panel .vis svg{animation:pin .7s cubic-bezier(.2,.8,.2,1) both}
+.panel .tx>*:nth-child(2){animation-delay:.05s}.panel .tx>*:nth-child(3){animation-delay:.1s}.panel .tx>*:nth-child(4){animation-delay:.15s}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}.panel .vis{border-left:0;border-top:1px solid rgba(252,246,236,.12);min-height:220px}}
+</style>
+<section class="band svc" id="servicios">
+  <div class="orb" data-par="-120" style="width:520px;height:520px;left:-140px;top:10%;background:#ff9c55;opacity:.35"></div>
+  <div class="orb" data-par="140" style="width:560px;height:560px;right:-160px;bottom:-10%;background:#bfe6f0;opacity:.28"></div>
+  <div class="wrap">
+    <div class="svhead"><h2 class="split">Servicios</h2><p class="rv">Equipos split muro, cassette y piso-cielo de todas las marcas. Cada visita termina con prueba de funcionamiento contigo.</p></div>
+    <div class="svbox glass rv">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel" role="tabpanel" id="panel"></div>
+    </div>
+    <p class="note">Precios de ejemplo para la demo, IVA incluido. Se ajustan según el equipo y la instalación.</p>
+  </div>
+</section>
+
+<style>
+.plans{background:var(--peach)}
+.pgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.plan{padding:28px;display:flex;flex-direction:column;gap:14px;min-height:360px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.plan:hover{transform:translateY(-6px)}
+.plan.ink{background:rgba(46,37,33,.82);color:var(--cream);border-color:rgba(46,37,33,.4)}
+.chip{align-self:flex-start;padding:5px 12px;border-radius:9999px;border:1px solid currentColor;font-size:12px;font-weight:500}
+.plan .amt{font:500 44px 'Azeret Mono',monospace;letter-spacing:-.08em;margin-top:auto;white-space:nowrap}
+.plan .amt small{font:400 14px Manrope,sans-serif;letter-spacing:0;opacity:.7}
+.plan p{font-size:15px;opacity:.85}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.plan{min-height:0}}
+</style>
+<section class="band plans" id="planes">
+  <div class="orb" data-par="-90" style="width:460px;height:460px;left:20%;top:25%;background:#fff3e0;opacity:.9"></div>
+  <div class="orb" data-par="110" style="width:380px;height:380px;right:8%;top:50%;background:#f39c78;opacity:.7"></div>
+  <div class="wrap">
+    <div class="svhead"><h2 class="split">Planes de mantención</h2><p class="rv" style="color:var(--soft);opacity:1">Te avisamos cuando toca la próxima visita. Tú solo confirmas el día.</p></div>
+    <div class="pgrid">
+      <div class="plan glass lt rv"><span class="chip">Hogar</span><h3>1 visita al año</h3><p>Mantención completa antes del verano. Para equipos de uso de temporada.</p><div class="amt">$34.990 <small>/ equipo</small></div></div>
+      <div class="plan glass ink rv"><span class="chip">Más elegido</span><h3>2 visitas al año</h3><p>Antes del verano y antes del invierno, para equipos que también calefaccionan.</p><div class="amt">$59.990 <small>/ equipo</small></div></div>
+      <div class="plan glass lt rv"><span class="chip">Empresas</span><h3>Contrato mensual</h3><p>Locales, oficinas y salas de servidores. Calendario fijo y reporte por visita.</p><div class="amt">A convenir</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.step{position:relative;padding-top:14px}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(var(--s,1))}
+.step .n{font:500 64px/1 'Azeret Mono',monospace;letter-spacing:-.09em;margin:8px 0 28px}
+.step h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.step p{font-size:15px;color:var(--soft)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="proceso" style="background:var(--day)"><div class="wrap">
+  <h2 class="split">Cómo trabajamos</h2>
+  <div class="steps">
+    <div class="step rv"><div class="n">01</div><h3>Reservas en línea</h3><p>Eliges servicio, equipos, día y hora en el formulario.</p></div>
+    <div class="step rv"><div class="n">02</div><h3>Confirmamos</h3><p>Te escribimos por WhatsApp para validar dirección y detalles del equipo.</p></div>
+    <div class="step rv"><div class="n">03</div><h3>Visita técnica</h3><p>Llegamos en el bloque elegido, con materiales y herramientas.</p></div>
+    <div class="step rv"><div class="n">04</div><h3>Entrega y garantía</h3><p>Probamos el equipo contigo y te dejamos boleta o factura.</p></div>
+  </div>
+</div></section>
+
+<style>
+.res{background:var(--sand)}
+.book{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:48px;align-items:start}
+.form{padding:clamp(20px,3vw,36px)}
+.fs{border:0;margin:0 0 36px;padding:0}
+.fs legend{display:flex;gap:12px;align-items:baseline;font-size:22px;font-weight:500;letter-spacing:-.01em;margin-bottom:16px;padding:0}
+.fs legend span{font:500 14px 'Azeret Mono',monospace;opacity:.6}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:10px;border:1px solid var(--rule);background:rgba(252,246,236,.5);cursor:pointer;font-size:15px;font-weight:500;transition:background .3s,color .3s,transform .3s}
+.opt:hover{transform:translateY(-2px)}
+.opt small{font-weight:400;font-size:13px;opacity:.7}
+.opt input{position:absolute;opacity:0}
+.opt:has(input:checked){background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.sub{display:none;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:18px}
+.sub.on{display:grid;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:500;color:var(--soft)}
+.t{width:100%;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:400 16px Manrope,sans-serif}
+textarea.t{min-height:72px;resize:vertical}
+.t:focus{outline:none;border-bottom-width:2px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{flex:none;scroll-snap-align:start;width:70px;padding:10px 0;border-radius:10px;border:1px solid var(--rule);background:rgba(252,246,236,.5);color:var(--ink);text-align:center;cursor:pointer;font:400 12px Manrope,sans-serif;transition:background .3s,color .3s}
+.day b{display:block;font:500 24px 'Azeret Mono',monospace;letter-spacing:-.06em}
+.day[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.slot{min-height:44px;padding:0 18px;border-radius:9999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 14px 'Azeret Mono',monospace;cursor:pointer;transition:background .3s,color .3s}
+.slot[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.sum{position:sticky;top:92px;background:rgba(46,37,33,.9);color:var(--cream);padding:clamp(20px,3vw,32px)}
+.sum dl{margin:20px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;font-size:14px}
+.sum dt{opacity:.7}.sum dd{margin:0;text-align:right}
+.total{border-top:1px solid rgba(252,246,236,.15);padding-top:16px;margin-bottom:20px}
+.total b{display:block;font:500 clamp(34px,4vw,48px) 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap;margin-top:4px}
+.err{color:var(--peach);font-size:14px;min-height:20px;margin-bottom:10px}
+.done{display:none}.done.on{display:block;animation:pin .6s cubic-bezier(.2,.8,.2,1)}
+.done .code{font:500 32px 'Azeret Mono',monospace;letter-spacing:-.04em;margin:12px 0 8px}
+.sum .pill{width:100%}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:600px){.opts,.row2,.sub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band res" id="reservar">
+  <div class="orb" data-par="-80" style="width:520px;height:520px;left:-120px;top:20%;background:#fdc6b3;opacity:.9"></div>
+  <div class="orb" data-par="100" style="width:480px;height:480px;right:-100px;top:45%;background:#fdf0c7;opacity:1"></div>
+  <div class="wrap">
+  <div class="svhead"><h2 class="split">Reserva tu hora</h2><p class="rv" style="color:var(--soft);opacity:1">Instalación, mantención o ambas en la misma visita. Te confirmamos por WhatsApp antes de ir.</p></div>
+  <div class="book">
+    <form class="form glass lt rv" id="form" novalidate>
+      <fieldset class="fs"><legend><span>01</span>¿Qué necesitas?</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="svc" value="ins">Instalación<small>Equipo nuevo</small></label>
+          <label class="opt"><input type="checkbox" name="svc" value="man">Mantención<small>Equipo existente</small></label>
+          <label class="opt"><input type="checkbox" name="svc" value="rep">Diagnóstico<small>Falla o ruido</small></label>
+        </div>
+        <div class="sub" id="sub-ins"><label class="f">Equipo a instalar<select class="t" id="insType">
+          <option value="149990">Split muro 9.000 – 12.000 BTU</option><option value="179990">Split muro 18.000 BTU</option><option value="219990">Split muro 24.000 BTU</option><option value="0">Cassette o piso-cielo (a cotizar)</option></select></label>
+          <label class="f">Cantidad<input class="t" type="number" id="insQty" min="1" max="10" value="1"></label></div>
+        <div class="sub" id="sub-man"><label class="f">Tipo de equipo a mantener<select class="t" id="manType">
+          <option value="34990">Split muro hasta 12.000 BTU</option><option value="44990">Split muro 18.000 – 24.000 BTU</option><option value="59990">Cassette o piso-cielo</option></select></label>
+          <label class="f">Cantidad<input class="t" type="number" id="manQty" min="1" max="20" value="1"></label></div>
+      </fieldset>
+      <fieldset class="fs"><legend><span>02</span>Día y hora</legend>
+        <div class="days" id="days" role="group" aria-label="Días disponibles"></div>
+        <div class="slots" id="slots"></div>
+        <p class="note">Las horas tachadas aparecen ocupadas a modo de ejemplo.</p>
+      </fieldset>
+      <fieldset class="fs" style="margin:0"><legend><span>03</span>Tus datos</legend>
+        <div class="row2">
+          <label class="f">Nombre<input class="t" id="name" autocomplete="name"></label>
+          <label class="f">Teléfono<input class="t" id="phone" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label>
+          <label class="f">Dirección<input class="t" id="addr" autocomplete="street-address"></label>
+          <label class="f">Comuna<select class="t" id="comuna"></select></label>
+        </div>
+        <label class="f" style="margin-top:12px">Comentarios (marca, piso, acceso, código de error)<textarea class="t" id="notes"></textarea></label>
+      </fieldset>
+    </form>
+    <aside class="sum glass rv" id="sum">
+      <div id="sumBody">
+        <div class="lab"><span>Resumen</span><span id="cnt">0 servicios</span></div>
+        <dl id="dl"></dl>
+        <div class="total"><span style="font-size:13px;opacity:.7">Total estimado</span><b id="total">$0</b></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="pill lt" type="button" id="go">Confirmar reserva</button>
+        <p class="note">El valor final se confirma en la visita técnica.</p>
+      </div>
+      <div class="done" id="done">
+        <div class="lab"><span>Reserva registrada</span><span>✓</span></div>
+        <div class="code" id="code"></div>
+        <p id="doneTxt" style="font-size:15px;opacity:.85"></p>
+        <a class="pill lt" id="wa" style="width:100%;margin-top:22px" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <p class="note" id="waTxt"></p>
+        <button class="pill" type="button" id="again" style="width:100%;margin-top:10px;border-color:var(--cream)">Hacer otra reserva</button>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+.faq details{border-top:1px solid var(--ink)}
+.faq details:last-child{border-bottom:1px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 Manrope,sans-serif;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;max-width:640px;color:var(--soft)}
+.faq details[open] p{animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:800px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="wrap faq">
+  <h2 class="split">Preguntas frecuentes</h2>
+  <div class="rv">
+    <details><summary>¿Cada cuánto conviene hacer mantención?</summary><p>Una vez al año si el equipo solo enfría en verano. Si también lo usas para calefacción, lo recomendable son dos visitas: antes del verano y antes del invierno.</p></details>
+    <details><summary>¿Sirve de verdad para calefaccionar?</summary><p>Sí. Los equipos split con bomba de calor invierten su ciclo y entregan aire caliente. Los modelos inverter funcionan bien en los inviernos de Santiago y consumen bastante menos que una estufa eléctrica para el mismo calor.</p></details>
+    <details><summary>¿Qué incluye la instalación estándar?</summary><p>Hasta 3 metros de cañería de cobre, soportes para la unidad exterior, desagüe, vacío del circuito y puesta en marcha. Metros adicionales, trabajos en altura o canalización especial se cotizan aparte.</p></details>
+    <details><summary>¿Necesito comprar el equipo antes?</summary><p>Puedes comprarlo tú o pedirnos que lo coticemos. Si ya lo tienes, indica marca y capacidad en los comentarios de la reserva.</p></details>
+    <details><summary>¿Puedo cambiar o cancelar mi hora?</summary><p>Sí. Responde el mensaje de confirmación por WhatsApp con al menos 24 horas de anticipación y la reagendamos sin costo.</p></details>
+    <details><summary>¿Qué medios de pago aceptan?</summary><p>Transferencia, débito y crédito. Emitimos boleta o factura en todos los trabajos.</p></details>
+  </div>
+</div></section>
+
+<style>
+.foot{background:var(--ink);color:var(--cream);padding:80px 0 28px;overflow:hidden}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fg h3{font-size:14px;letter-spacing:0;margin-bottom:12px;opacity:.6}
+.fg p{font-size:15px;padding:2px 0}
+.fmast{font-size:clamp(60px,15.5vw,210px);line-height:.85;letter-spacing:-.05em;font-weight:500;margin:72px 0 0 -.04em;white-space:nowrap}
+.fmast span{display:inline-block}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(252,246,236,.15);margin-top:28px;padding-top:16px;font-size:12px;opacity:.7}
+.wafab{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:100%;background:var(--ink);border:1px solid rgba(252,246,236,.5);display:grid;place-items:center;transition:transform .3s}
+.wafab:hover{transform:scale(1.06)}
+@media(max-width:700px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot" id="contacto"><div class="wrap">
+  <div class="fg rv">
+    <div><h3>Polar Clima</h3><p>Instalación y mantención de aire acondicionado para hogares y empresas en la Región Metropolitana.</p></div>
+    <div><h3>Contacto</h3><p id="fPhone"></p><p>contacto@polarclima.cl</p><p>Lun a sáb, 9:00 – 18:00</p></div>
+    <div><h3>Cobertura</h3><p id="fCom"></p></div>
+  </div>
+  <div class="fmast" id="fmast" aria-hidden="true">Polar Clima</div>
+  <div class="legal"><span>Polar Clima es un nombre de ejemplo: reemplaza nombre, teléfono, correo, precios y comunas por los datos reales.</span><a href="#inicio">Volver arriba</a></div>
+</div></footer>
+<a class="wafab" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fcf6ec"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+// ===== CONFIGURACIÓN DEL NEGOCIO (editar aquí) =====
+const CFG={
+  whatsapp:'56900000000',            // número de ejemplo, sin "+" ni espacios
+  phoneTxt:'+56 9 0000 0000',
+  slots:['09:00','11:00','14:00','16:30'],
+  daysAhead:14,                       // días mostrados (domingos excluidos)
+  comunas:['Quilicura','Huechuraba','Conchalí','Recoleta','Independencia','Renca','Santiago','Providencia','Ñuñoa','Las Condes','Vitacura','Lo Barnechea','Maipú','Pudahuel','Cerrillos','Estación Central','La Florida','Puente Alto','Peñalolén','La Reina']
+};
+const SVC=[
+  {k:'ins',t:'Instalación',d:'Montaje de unidad interior y exterior, con canalización y puesta en marcha.',l:['Hasta 3 m de cañería de cobre incluidos','Vacío del circuito y prueba de fugas','Soportes, desagüe y conexión eléctrica'],p:'$149.990',pl:'Desde'},
+  {k:'man',t:'Mantención',d:'Limpieza profunda y revisión técnica para que el equipo enfríe bien y gaste menos.',l:['Lavado de filtros, serpentines y bandeja','Revisión de presiones y consumo eléctrico','Limpieza de unidad exterior y desagüe'],p:'$34.990',pl:'Desde, por equipo'},
+  {k:'rep',t:'Diagnóstico y reparación',d:'Cuando el equipo no enfría, gotea, hace ruido o muestra un código de error.',l:['Revisión completa y presupuesto en la visita','Carga de gas refrigerante','Cambio de capacitores, sensores y placas'],p:'$24.990',pl:'Visita técnica'}
+];
+const VIS={
+  ins:'<svg viewBox="0 0 320 240" fill="none" stroke="#fcf6ec" stroke-width="1.4"><rect x="40" y="30" width="240" height="56" rx="12"/><path d="M60 76h200"/><path d="M250 86v40c0 20 10 30 30 30h10" stroke-dasharray="5 6"/><rect x="200" y="150" width="100" height="70" rx="6"/><circle cx="236" cy="185" r="22"/><path d="M236 163v44M214 185h44" opacity=".5"/><path d="M60 120h70M60 136h50" opacity=".5"/></svg>',
+  man:'<svg viewBox="0 0 320 240" fill="none" stroke="#fcf6ec" stroke-width="1.4"><rect x="60" y="40" width="200" height="140" rx="10"/><path d="M80 60v100M100 60v100M120 60v100M140 60v100M160 60v100M180 60v100M200 60v100M220 60v100M240 60v100" opacity=".55"/><path d="M40 210c40-20 80 20 120 0s80 20 120 0" stroke="#fdf0c7"/></svg>',
+  rep:'<svg viewBox="0 0 320 240" fill="none" stroke="#fcf6ec" stroke-width="1.4"><circle cx="150" cy="115" r="70"/><path d="M150 60v55l35 20"/><path d="M200 165l60 50" stroke-width="3"/><text x="150" y="200" fill="#fdf0c7" stroke="none" font-family="Azeret Mono,monospace" font-size="18" text-anchor="middle">E1 · E4 · F0</text></svg>'
+};
+const $=id=>document.getElementById(id);
+const clp=n=>'$'+Math.round(n).toLocaleString('es-CL');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const REP=24990;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+let st={day:null,slot:null},tab=0,lenis=null;
+
+const waLink=t=>'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(t);
+$('fab').href=waLink('Hola, quiero consultar por un servicio de aire acondicionado.');
+$('fPhone').textContent=CFG.phoneTxt+' (ejemplo)';
+$('fCom').textContent=CFG.comunas.join(', ')+'.';
+$('comuna').innerHTML='<option value="">Selecciona…</option>'+CFG.comunas.map(c=>`<option>${esc(c)}</option>`).join('');
+
+// ===== Historia con scroll =====
+const nav=$('nav'),story=document.querySelector('.story');
+// ===== videos de fondo (versión vertical en celular) =====
+const mob=matchMedia('(max-width:760px)').matches;
+const vids=[...document.querySelectorAll('video[data-v]')];
+vids.forEach(v=>{const n=v.dataset.v+(mob?'-m':'');v.poster=n+'.jpg';v.src=n+'.mp4';v.muted=true;if(reduce)v.removeAttribute('autoplay')});
+const playIf=(v,on)=>{if(reduce)return;if(on&&v.paused){const p=v.play();if(p)p.catch(()=>{})}else if(!on&&!v.paused)v.pause()};
+const vidState=()=>{const o=+getComputedStyle($('winter')).opacity,inStory=story.getBoundingClientRect().bottom>0;playIf($('desert'),inStory&&o<.98);playIf($('winter'),inStory&&o>.02)};
+window.addEventListener('scroll',vidState,{passive:true});
+
+function navState(dark){
+  const past=story.getBoundingClientRect().bottom<70;
+  nav.classList.toggle('solid',past);
+  nav.classList.toggle('dk',!past&&dark);
+}
+let winterDark=false;
+window.addEventListener('scroll',()=>navState(winterDark),{passive:true});
+
+// nieve
+const cv=$('snow'),cx=cv.getContext('2d');let flakes=[],snowOn=0;
+function sizeSnow(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;cx.setTransform(r,0,0,r,0,0);flakes=Array.from({length:Math.round(cv.clientWidth/9)},()=>({x:Math.random()*cv.clientWidth,y:Math.random()*cv.clientHeight,r:Math.random()*2.2+.6,s:Math.random()*.7+.3,w:Math.random()*6.28}))}
+const snowRO=new ResizeObserver(sizeSnow);snowRO.observe(cv);
+function snowLoop(){
+  if(snowOn>0.01){cx.clearRect(0,0,cv.clientWidth,cv.clientHeight);cx.fillStyle='rgba(255,255,255,.85)';
+    for(const f of flakes){if(!reduce){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.clientHeight){f.y=-4;f.x=Math.random()*cv.clientWidth}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}}
+  requestAnimationFrame(snowLoop);
+}
+requestAnimationFrame(snowLoop);
+
+const T={o:36,i:36};
+const setT=()=>{const o=Math.round(T.o),i=Math.round(T.i);$('tOut').textContent=o+'°';$('tIn').textContent=i+'°';$('acT').textContent=i+'°';$('ico').textContent=T.o>15?'☀':'❄'};
+const STS=[[1.3,'Equipo apagado','#9a8f86',false],[3.4,'Enfriando','#bfe6f0',false],[4.9,'Equipo apagado','#9a8f86',true],[99,'Calefaccionando','#ffb067',true]];
+let lastS=-1;
+function status(t){const k=STS.findIndex(s=>t<s[0]);if(k===lastS)return;lastS=k;$('stTx').textContent=STS[k][1];$('dot').style.background=STS[k][2];winterDark=STS[k][3];navState(winterDark)}
+
+if(hasG){
+  document.documentElement.classList.add('anim');
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis&&!reduce){
+    lenis=new Lenis({duration:1.25,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  }
+  gsap.set("#ac",{xPercent:-50,x:0});
+  const tl=gsap.timeline({defaults:{ease:'none'},onUpdate:()=>{status(tl.time());vidState()},scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:reduce?true:1.1}});
+  tl.set({},{},0)
+    .to('#hint',{opacity:0,duration:.4},.2)
+    .fromTo('#desert',{scale:1},{scale:1.06,duration:4.6},0)
+    // verano: el aire enfría
+    .to('.c1',{opacity:0,y:-60,duration:.6,ease:'power2.in'},1)
+    .from('#airC',{opacity:0,duration:.8},1.2)
+    .to('#wcool',{opacity:1,duration:1.2},1.2)
+    .to(T,{i:22,duration:1.2,onUpdate:setT},1.3)
+    .fromTo('.c2',{opacity:0,y:60},{opacity:1,y:0,duration:.7,ease:'power2.out'},1.7)
+    // cambio a invierno
+    .to('.c2',{opacity:0,y:-60,duration:.6,ease:'power2.in'},3.2)
+    .to('#airC',{opacity:0,duration:.6},3.3)
+    .to('#wcool',{opacity:0,duration:.8},3.3)
+    .to(['#desert','.heat'],{opacity:0,duration:1.1},3.4)
+    .fromTo('#winter',{opacity:0,scale:1.12},{opacity:1,scale:1,duration:1.4,ease:'power1.out'},3.4)
+    .to('#snow',{opacity:1,duration:1,onUpdate:function(){snowOn=gsap.getProperty('#snow','opacity')}},3.8)
+    .to(T,{o:2,i:9,duration:1.2,onUpdate:setT},3.4)
+    .fromTo('.c3',{opacity:0,y:60},{opacity:1,y:0,duration:.7,ease:'power2.out'},4.2)
+    // invierno: el mismo equipo calienta
+    .to('.c3',{opacity:0,y:-60,duration:.6,ease:'power2.in'},5.1)
+    .to('#airW',{opacity:1,duration:.8},5.1)
+    .to('#wwarm',{opacity:1,duration:1.2},5.1)
+    .to(T,{i:21,duration:1.2,onUpdate:setT},5.2)
+    .fromTo('.c4',{opacity:0,y:60},{opacity:1,y:0,duration:.7,ease:'power2.out'},5.6)
+    // cierre: beneficios
+    .to('.c4',{opacity:0,y:-60,duration:.6,ease:'power2.in'},7)
+    .to('#read',{opacity:0,x:40,duration:.6},7)
+    .to('#ac',{y:-30,scale:.86,opacity:.55,duration:1},7)
+    .to('#wwarm',{opacity:.45,duration:1},7)
+    .fromTo('.fin .top',{opacity:0,y:50},{opacity:1,y:0,duration:.8,ease:'power2.out'},7.4)
+    .fromTo('.ben',{opacity:0,y:70},{opacity:1,y:0,duration:.8,stagger:.18,ease:'power2.out'},7.7)
+    .to({},{duration:1},8.9);
+
+  // títulos que suben por línea
+  document.querySelectorAll('.split').forEach(h=>{
+    h.innerHTML=h.textContent.split(' ').map(w=>`<span class="ln" style="display:inline-block"><span>${esc(w)}</span></span>`).join(' ');
+    gsap.from(h.querySelectorAll('.ln>span'),{yPercent:110,duration:1.1,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:h,start:'top 88%'}});
+  });
+  // aparición suave
+  gsap.utils.toArray('.rv').forEach(el=>{
+    gsap.from(el,{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+  });
+  // línea de cada paso
+  gsap.utils.toArray('.step').forEach((el,i)=>gsap.fromTo(el,{'--s':0},{'--s':1,duration:1.4,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+  // parallax de luces difusas
+  gsap.utils.toArray('[data-par]').forEach(el=>gsap.to(el,{y:+el.dataset.par,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  // marca gigante del pie
+  const fm=$('fmast');fm.innerHTML=[...fm.textContent].map(c=>`<span>${c===' '?'&nbsp;':esc(c)}</span>`).join('');
+  gsap.from('#fmast span',{yPercent:100,opacity:0,duration:1.2,ease:'expo.out',stagger:.035,scrollTrigger:{trigger:fm,start:'top 95%'}});
+  // anclas con scroll suave
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();if(lenis)lenis.scrollTo(t,{offset:a.getAttribute('href')==='#inicio'?0:-70,duration:1.6});else t.scrollIntoView({behavior:'smooth'})}));
+}else{
+  document.documentElement.classList.add('no-anim');
+  T.i=22;setT();$('stTx').textContent='Enfriando';
+}
+vidState();
+
+// ===== pestañas de servicios =====
+function renderTabs(){
+  $('tabs').innerHTML=SVC.map((s,i)=>`<button type="button" class="tab" role="tab" data-i="${i}" aria-selected="${i===tab}">${s.t}</button>`).join('');
+  const s=SVC[tab];
+  $('panel').innerHTML=`<div class="tx"><h3>${s.t}</h3><p style="opacity:.8;max-width:460px">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr"><div><small>${s.pl}</small><b>${s.p}</b></div><a class="pill lt" href="#reservar" data-pick="${s.k}">Reservar</a></div></div><div class="vis">${VIS[s.k]}</div>`;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=+b.dataset.i;renderTabs()});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;tab=(tab+(e.key==='ArrowRight'?1:SVC.length-1))%SVC.length;renderTabs();$('tabs').children[tab].focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(!a)return;e.preventDefault();const i=document.querySelector(`input[name=svc][value=${a.dataset.pick}]`);if(i){i.checked=true;sum()}const t=$('reservar');if(lenis)lenis.scrollTo(t,{offset:-70,duration:1.4});else t.scrollIntoView({behavior:'smooth'})});
+
+// ===== reserva =====
+const days=[];const d0=new Date();d0.setHours(0,0,0,0);
+for(let i=1;days.length<CFG.daysAhead;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);if(d.getDay()!==0)days.push(d)}
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const taken=(d,s)=>{const h=(d.getDate()*7+d.getMonth()*13+CFG.slots.indexOf(s)*5)%9;return h<2||(d.getDay()===6&&s==='16:30')};
+const saved=()=>{try{return JSON.parse(localStorage.getItem('pc_res')||'[]')}catch(e){return[]}};
+const isMine=(d,s)=>saved().some(r=>r.date===key(d)&&r.slot===s);
+function renderDays(){$('days').innerHTML=days.map((d,i)=>`<button type="button" class="day" data-i="${i}" aria-pressed="${st.day===i}">${DN[d.getDay()]}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('')}
+function renderSlots(){
+  if(st.day===null){$('slots').innerHTML='<p style="font-size:14px;color:var(--soft)">Elige un día para ver las horas disponibles.</p>';return}
+  const d=days[st.day];
+  $('slots').innerHTML=CFG.slots.map(s=>{const off=taken(d,s)||isMine(d,s);return `<button type="button" class="slot" data-s="${s}" aria-pressed="${st.slot===s}" ${off?'disabled':''}>${s}</button>`}).join('');
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;st.day=+b.dataset.i;st.slot=null;renderDays();renderSlots();sum()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;st.slot=b.dataset.s;renderSlots();sum()});
+const chosen=()=>[...document.querySelectorAll('input[name=svc]:checked')].map(i=>i.value);
+const qty=id=>Math.max(1,Math.min(+$(id).max,parseInt($(id).value)||1));
+const selTxt=id=>$(id).options[$(id).selectedIndex].text;
+function calc(){
+  const c=chosen(),lines=[];let tot=0,quote=false;
+  if(c.includes('ins')){const p=+$('insType').value,q=qty('insQty');if(!p)quote=true;tot+=p*q;lines.push(['Instalación',`${q} × ${selTxt('insType')}`,p?clp(p*q):'A cotizar'])}
+  if(c.includes('man')){const p=+$('manType').value,q=qty('manQty');tot+=p*q;lines.push(['Mantención',`${q} × ${selTxt('manType')}`,clp(p*q)])}
+  if(c.includes('rep')){tot+=REP;lines.push(['Diagnóstico','Visita técnica',clp(REP)])}
+  return{c,lines,tot,quote};
+}
+function when(){if(st.day===null)return'Sin elegir';const d=days[st.day];return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`+(st.slot?`, ${st.slot}`:'')}
+function sum(){
+  const r=calc();
+  $('sub-ins').classList.toggle('on',r.c.includes('ins'));
+  $('sub-man').classList.toggle('on',r.c.includes('man'));
+  $('cnt').textContent=r.c.length+(r.c.length===1?' servicio':' servicios');
+  $('dl').innerHTML=(r.lines.length?r.lines.map(l=>`<dt>${esc(l[0])}<br><small>${esc(l[1])}</small></dt><dd>${esc(l[2])}</dd>`).join(''):'<dt>Servicio</dt><dd>Sin elegir</dd>')+`<dt>Fecha</dt><dd>${esc(when())}</dd>`;
+  $('total').textContent=clp(r.tot)+(r.quote?' + cotiz.':'');
+  $('err').textContent='';
+  if(hasG)ScrollTrigger.refresh();
+}
+document.querySelectorAll('#form input, #form select').forEach(el=>el.addEventListener('input',sum));
+$('go').addEventListener('click',()=>{
+  const r=calc(),v=id=>$(id).value.trim();
+  const miss=[];
+  if(!r.c.length)miss.push('el servicio');
+  if(st.day===null||!st.slot)miss.push('día y hora');
+  if(!v('name'))miss.push('tu nombre');
+  if(v('phone').replace(/\D/g,'').length<8)miss.push('un teléfono válido');
+  if(!v('addr'))miss.push('la dirección');
+  if(!v('comuna'))miss.push('la comuna');
+  if(miss.length){$('err').textContent='Falta '+miss.join(', ')+'.';return}
+  const code='PC-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  const d=days[st.day];
+  const res={code,date:key(d),slot:st.slot,when:when(),name:v('name'),phone:v('phone'),addr:v('addr'),comuna:v('comuna'),notes:v('notes'),lines:r.lines,total:r.tot,quote:r.quote};
+  try{const a=saved();a.push(res);localStorage.setItem('pc_res',JSON.stringify(a))}catch(e){}
+  const msg=[`Hola, quiero confirmar mi reserva ${code}.`,'',...r.lines.map(l=>`• ${l[0]}: ${l[1]} (${l[2]})`),`• Fecha: ${res.when}`,`• Nombre: ${res.name}`,`• Teléfono: ${res.phone}`,`• Dirección: ${res.addr}, ${res.comuna}`,res.notes?`• Comentarios: ${res.notes}`:'',`Total estimado: ${clp(r.tot)}${r.quote?' + cotización':''}`].filter(Boolean).join('\n');
+  $('code').textContent=code;
+  $('doneTxt').textContent=`${res.when} en ${res.comuna}. Envíanos el detalle por WhatsApp para confirmar la visita.`;
+  $('wa').href=waLink(msg);
+  $('waTxt').textContent='Si el enlace no abre, escríbenos al '+CFG.phoneTxt+' con tu código.';
+  $('sumBody').style.display='none';$('done').classList.add('on');
+  renderSlots();
+});
+$('again').addEventListener('click',()=>{st={day:null,slot:null};$('form').reset();$('done').classList.remove('on');$('sumBody').style.display='';renderDays();renderSlots();sum()});
+
+renderTabs();renderDays();renderSlots();sum();
+}
+</script>
+</body>
+</html>
