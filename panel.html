@@ -121,6 +121,8 @@ p{margin:0}a{color:inherit}
 .r select[data-e=Confirmada]{border-color:var(--ok);color:var(--ok)}
 .r select[data-e=Cancelada]{color:var(--off)}
 .r.past{opacity:.6}
+.r .wa{display:flex;align-items:center;justify-content:center;min-height:34px;margin-top:6px;border-radius:20px;background:#25d366;color:#08331a;font-size:12px;font-weight:500;text-decoration:none}
+.r .ml{display:block;margin-top:4px;text-align:center}
 @media(max-width:900px){.r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}.r .svc{grid-column:1/-1}.r .tot{text-align:left}}
 </style>
   <section class="card box resbox">
@@ -156,7 +158,7 @@ function sample(){
   porOrigen['Directo']=Math.round(total*.41);porOrigen['google.com']=Math.round(total*.33);porOrigen['instagram.com']=Math.round(total*.18);porOrigen['l.facebook.com']=total-porOrigen['Directo']-porOrigen['google.com']-porOrigen['instagram.com'];
   const nombres=['Camila Rojas','Felipe Muñoz','Daniela Soto','Javier Pérez','Valentina Díaz','Matías González'];
   const svc=['Instalación: 1 × Split muro 9.000 – 12.000 BTU ($149.990)','Mantención: 2 × Split muro hasta 12.000 BTU ($69.980)','Diagnóstico: Visita técnica ($24.990)'];
-  const reservas=nombres.map((n,i)=>{const d=new Date();d.setDate(d.getDate()+i-2);return{registrada:ymd(new Date())+' 10:1'+i,codigo:'PC-DEMO'+i,fecha:ymd(d),hora:CFG.slots[i%CFG.slots.length],servicios:svc[i%3],total:['$149.990','$69.980','$24.990'][i%3],nombre:n,telefono:'+56 9 0000 000'+i,direccion:'Calle Ejemplo '+(100+i),comuna:CFG.comunas[i],notas:'',estado:i<2?'Realizada':i===2?'Confirmada':'Nueva'}});
+  const reservas=nombres.map((n,i)=>{const d=new Date();d.setDate(d.getDate()+i-2);return{registrada:ymd(new Date())+' 10:1'+i,codigo:'PC-DEMO'+i,fecha:ymd(d),hora:CFG.slots[i%CFG.slots.length],servicios:svc[i%3],total:['$149.990','$69.980','$24.990'][i%3],nombre:n,telefono:'+56 9 0000 000'+i,correo:i%2?'':'cliente'+i+'@correo.cl',direccion:'Calle Ejemplo '+(100+i),comuna:CFG.comunas[i],notas:'',estado:i<2?'Realizada':i===2?'Confirmada':'Nueva'}});
   return{ok:true,visitas:{porDia,porPagina,porOrigen,movil,total30:total},reservas};
 }
 
@@ -186,6 +188,11 @@ function list(el,obj,label){
   const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,6),max=Math.max(1,...e.map(x=>x[1]));
   $(el).innerHTML=e.length?e.map(([k,n])=>`<div class="li"><div class="t"><span>${esc(label(k))}</span><span>${n}</span></div><div class="m"><i style="width:${n/max*100}%"></i></div></div>`).join(''):'<p class="empty">Aún no hay visitas.</p>';
 }
+function waMsg(r){const d=parseYmd(r.fecha),cuando=`${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]} ${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} a las ${r.hora} hrs`;
+  const nom=String(r.nombre||'').split(' ')[0];
+  const t=r.estado==='Cancelada'?`Hola ${nom}, te escribimos de ${CFG.marca}. Tu reserva ${r.codigo} para el ${cuando} fue cancelada. Si quieres, la reagendamos: responde este mensaje.`
+    :`Hola ${nom}, te escribimos de ${CFG.marca} ✅ Tu visita está confirmada para el ${cuando} en ${r.direccion}${r.comuna?', '+r.comuna:''}.\nServicio: ${String(r.servicios).split(' | ').join(', ')}\nCódigo: ${r.codigo}\n¡Nos vemos!`;
+  return 'https://wa.me/'+String(r.telefono).replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
 const pageName=k=>({'index.html':'Inicio','equipos.html':'Catálogo de equipos','reservar.html':'Reservar hora','':'Inicio'}[k]||k);
 const origName=k=>({'Directo':'Directo o WhatsApp','google.com':'Google','www.google.com':'Google','instagram.com':'Instagram','l.instagram.com':'Instagram','l.facebook.com':'Facebook','m.facebook.com':'Facebook'}[k]||k);
 
@@ -198,10 +205,10 @@ function reservas(){
   $('rs').innerHTML=rs.length?rs.map(r=>{const d=parseYmd(r.fecha),wa='https://wa.me/'+String(r.telefono).replace(/\D/g,'');
     return `<div class="r${r.fecha<today?' past':''}">
       <div class="when"><b>${esc(r.hora)}</b><small>${DN[d.getDay()]||''} ${d.getDate()||''} ${MN[d.getMonth()]||''}</small></div>
-      <div class="who"><b>${esc(r.nombre)}</b><br><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(r.telefono)}</a><br><small>${esc(r.direccion)}${r.comuna?', '+esc(r.comuna):''}</small></div>
+      <div class="who"><b>${esc(r.nombre)}</b><br><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(r.telefono)}</a>${r.correo?`<br><small>${esc(r.correo)}</small>`:''}<br><small>${esc(r.direccion)}${r.comuna?', '+esc(r.comuna):''}</small></div>
       <div class="svc">${esc(r.servicios).split(' | ').join('<br>')}${r.notas?`<br><small>📝 ${esc(r.notas)}</small>`:''}<br><small>${esc(r.codigo)}</small></div>
       <div class="tot">${esc(r.total)}</div>
-      <div><select data-c="${esc(r.codigo)}" data-e="${esc(r.estado)}" aria-label="Estado de ${esc(r.codigo)}">${ESTADOS.map(e=>`<option${e===r.estado?' selected':''}>${e}</option>`).join('')}</select></div>
+      <div><select data-c="${esc(r.codigo)}" data-e="${esc(r.estado)}" aria-label="Estado de ${esc(r.codigo)}">${ESTADOS.map(e=>`<option${e===r.estado?' selected':''}>${e}</option>`).join('')}</select>${(r.estado==='Confirmada'||r.estado==='Cancelada')&&r.fecha>=today?`<a class="wa" href="${esc(waMsg(r))}" target="_blank" rel="noopener">Avisar por WhatsApp</a>`:''}${r._mail?`<small class="ml">✓ ${esc(r._mail)}</small>`:''}</div>
     </div>`}).join(''):'<p class="empty" style="padding:18px 0">No hay reservas en esta vista.</p>';
 }
 function render(){kpis();bars();list('orig',data.visitas.porOrigen,origName);list('pages',data.visitas.porPagina,pageName);reservas();const n=new Date();$('upd').textContent='Actualizado '+pad(n.getHours())+':'+pad(n.getMinutes())}
@@ -209,8 +216,10 @@ function render(){kpis();bars();list('orig',data.visitas.porOrigen,origName);lis
 $('rf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;reservas()});
 $('q').addEventListener('input',reservas);
 $('rs').addEventListener('change',async e=>{const s=e.target.closest('select');if(!s)return;const c=s.dataset.c,est=s.value;
-  const r=data.reservas.find(x=>x.codigo===c);if(r)r.estado=est;s.dataset.e=est;kpis();
-  if(!demo){try{const res=await fetch(CFG.api+'?action=estado&key='+encodeURIComponent(key)+'&codigo='+encodeURIComponent(c)+'&estado='+encodeURIComponent(est));const j=await res.json();if(!j.ok)throw 0}catch(err){$('upd').textContent='No se pudo guardar el estado';load()}}
+  const r=data.reservas.find(x=>x.codigo===c);if(r){r.estado=est;r._mail=''}s.dataset.e=est;kpis();
+  if(!demo){try{const res=await fetch(CFG.api+'?action=estado&key='+encodeURIComponent(key)+'&codigo='+encodeURIComponent(c)+'&estado='+encodeURIComponent(est));const j=await res.json();if(!j.ok)throw 0;if(r&&j.correo)r._mail='Correo enviado al cliente'}catch(err){$('upd').textContent='No se pudo guardar el estado';load();return}}
+  else if(r&&r.correo&&(est==='Confirmada'||est==='Cancelada'))r._mail='Correo enviado al cliente (demo)';
+  reservas();
 });
 
 function enter(){$('login').hidden=true;$('dash').classList.add('on');$('tools').hidden=false;$('banner').hidden=!demo;clearInterval(timer);if(!demo)timer=setInterval(load,60000)}
