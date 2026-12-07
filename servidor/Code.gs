@@ -19,7 +19,7 @@
 
 const TZ = 'America/Santiago';
 const H_RES = ['Registrada', 'Código', 'Fecha', 'Hora', 'Servicios', 'Total estimado', 'Nombre', 'Teléfono', 'Dirección', 'Comuna', 'Comentarios', 'Estado', 'Correo'];
-const SITE = 'https://mgamboa003-hue.github.io/polar-clima/'; // dirección pública de la web (para el logo de los correos)
+const SITE = 'https://climatecspa.cl/'; // dirección pública de la web (para el logo de los correos)
 const MARCA = 'Climatec';
 const H_VIS = ['Fecha y hora', 'Página', 'Origen', 'Móvil'];
 const ESTADOS = ['Nueva', 'Confirmada', 'Realizada', 'Cancelada'];
