@@ -36,7 +36,7 @@ window.PC_EQ=(function(){
   ].map(e=>Object.assign({tipo:'split'},e,{foto:(MARCAS.find(m=>m.n===e.marca)||{}).foto||''}));
 
   // Instalación estándar según capacidad (valor del select en reservar.html). 0 = a cotizar.
-  const INS={9000:'149990',12000:'149990',18000:'179990',22000:'219990',24000:'219990',36000:'0'};
+  const INS={9000:'150000',12000:'150000',18000:'150000',22000:'150000',24000:'150000',36000:'0'};
   const M2={9000:'hasta 15 m²',12000:'15 a 22 m²',18000:'22 a 32 m²',22000:'30 a 40 m²',24000:'32 a 45 m²',36000:'45 a 70 m²'};
   const CAPS=[...new Set(EQUIPOS.map(e=>e.btu))].sort((a,b)=>a-b);
   const miles=n=>n.toLocaleString('es-CL');

@@ -115,10 +115,9 @@ textarea.t{min-height:72px;resize:vertical}
           <label class="opt"><input type="checkbox" name="svc" value="rep">Diagnóstico<small>Falla o ruido</small></label>
         </div>
         <div class="sub" id="sub-ins"><label class="f">Equipo a instalar<select class="t" id="insType">
-          <option value="149990">Split muro 9.000 – 12.000 BTU</option><option value="179990">Split muro 18.000 BTU</option><option value="219990">Split muro 22.000 – 24.000 BTU</option><option value="0">Split 36.000 BTU, cassette o piso-cielo (a cotizar)</option></select></label>
+          <option value="150000">Split muro 9.000 – 24.000 BTU</option><option value="0">Split 36.000 BTU, cassette o piso-cielo (a cotizar)</option></select></label>
           <label class="f">Cantidad<input class="t" type="number" id="insQty" min="1" max="10" value="1"></label></div>
-        <div class="sub" id="sub-man"><label class="f">Tipo de equipo a mantener<select class="t" id="manType">
-          <option value="34990">Split muro hasta 12.000 BTU</option><option value="44990">Split muro 18.000 – 24.000 BTU</option><option value="59990">Cassette o piso-cielo</option></select></label>
+        <div class="sub" id="sub-man"><label class="f">Tipo de equipo a mantener<select class="t" id="manType"><option value="split">Split muro (cualquier capacidad)</option><option value="0">Cassette o piso-cielo (a cotizar)</option></select></label>
           <label class="f">Cantidad<input class="t" type="number" id="manQty" min="1" max="20" value="1"></label></div>
       </fieldset>
       <fieldset class="fs"><legend><span>02</span>Día y hora</legend>
@@ -182,8 +181,8 @@ const EQ=window.PC_EQ;
 let st={day:null,slot:null},pickEq=null; // pickEq: equipo elegido en el catálogo
 const waLink=t=>'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(t);
 $('fab').href=waLink('Hola, quiero reservar una hora para mi aire acondicionado.');
-$('fContact').textContent=CFG.phoneTxt+' · '+CFG.email+' · '+CFG.horario;
-$('comuna').innerHTML='<option value="">Selecciona…</option>'+CFG.comunas.map(c=>`<option>${esc(c)}</option>`).join('');
+$('fContact').textContent=[CFG.phoneTxt,CFG.email,CFG.horario].filter(Boolean).join(' · ');
+$('comuna').innerHTML='<option value="">Selecciona…</option>'+CFG.comunas.map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="Otra (consultar)">Otra comuna (consultar)</option>';
 
 // envío al servidor (panel + aviso automático por WhatsApp al negocio)
 async function sendRes(res){
@@ -218,7 +217,9 @@ function calc(){
   const c=chosen(),lines=[];let tot=0,quote=false;
   if(c.includes('ins')){const p=+$('insType').value,q=qty('insQty');if(!p)quote=true;tot+=p*q;lines.push(['Instalación',`${q} × ${selTxt('insType')}`,p?clp(p*q):'A cotizar']);
     if(pickEq){tot+=pickEq.precio*q;lines.push(['Equipo',`${q} × ${pickEq.marca} ${pickEq.modelo||''} ${EQ.miles(pickEq.btu)} BTU`,clp(pickEq.precio*q)])}}
-  if(c.includes('man')){const lejos=(CFG.comunasLejanas||[]).includes($('comuna').value);let p=+$('manType').value;if(lejos)p=p===34990?CFG.mantLejos:p+(CFG.mantLejos-34990);const q=qty('manQty');tot+=p*q;lines.push(['Mantención',`${q} × ${selTxt('manType')}${lejos?' · comuna lejana':''}`,clp(p*q)])}
+  if(c.includes('man')){const com=$('comuna').value,lejos=(CFG.comunasLejanas||[]).includes(com),q=qty('manQty');
+    if($('manType').value==='0'){quote=true;lines.push(['Mantención',`${q} × ${selTxt('manType')}`,'A cotizar'])}
+    else{const p=lejos?CFG.mantLejos:CFG.mantCerca;tot+=p*q;lines.push(['Mantención',`${q} × split · ${com?(lejos?'zona lejana':'zona cercana'):'elige comuna'}`,clp(p*q)])}}
   if(c.includes('rep')){tot+=REP;lines.push(['Diagnóstico','Visita técnica (reparación se cotiza aparte)',clp(REP)])}
   return{c,lines,tot,quote};
 }

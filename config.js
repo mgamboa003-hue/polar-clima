@@ -2,17 +2,22 @@
 window.CFG={
   marca:'Climatec',
   lema:'Climatización & Confort',
-  whatsapp:'56900000000',            // número de ejemplo, sin "+" ni espacios
-  phoneTxt:'+56 9 0000 0000',
-  email:'contacto@climatec.cl',
-  horario:'Lun a sáb, 9:00 – 18:00',
-  slots:['09:00','11:00','14:00','16:30'],
+  whatsapp:'56957123501',
+  phoneTxt:'+56 9 5712 3501',
+  email:'',                           // correo de contacto visible en la web (vacío = no se muestra),
+  horario:'Lunes a sábado, 08:00 – 18:00',
+  slots:['08:00','10:00','12:00','14:00','16:00'],
   daysAhead:14,                       // días mostrados (domingos excluidos)
-  comunas:['Quilicura','Huechuraba','Conchalí','Recoleta','Independencia','Renca','Santiago','Providencia','Ñuñoa','Las Condes','Vitacura','Lo Barnechea','Maipú','Pudahuel','Cerrillos','Estación Central','La Florida','Puente Alto','Peñalolén','La Reina'],
-  // Mantención: comunas más lejanas (bencina y TAG). Ahí la mantención de split hasta 12.000 BTU cuesta mantLejos por equipo
-  // y los equipos más grandes suben en la misma diferencia.
-  comunasLejanas:['Puente Alto','Vitacura','Lo Barnechea','Las Condes','La Reina','Peñalolén','La Florida','Maipú','Cerrillos'],
+  get comunas(){return [...this.comunasCercanas,...this.comunasLejanas].sort((a,b)=>a.localeCompare(b,'es'))},
+  razon:'Climatec SpA',rut:'77.900.686-7',
+  instagram:'https://www.instagram.com/climatec.cl_/',
+  garantia:'6 meses por instalación y 1 año de garantía de marca',
+  // Mantención por equipo según zona (referencia: 20 km desde Maipú)
+  comunasCercanas:['Maipú','Cerrillos','Padre Hurtado','Pudahuel','Estación Central','Lo Prado','Cerro Navia','Lo Espejo','Pedro Aguirre Cerda','San Bernardo'],
+  comunasLejanas:['Providencia','Las Condes','Vitacura','Lo Barnechea','La Reina','Ñuñoa','Peñalolén','Macul','La Florida','Puente Alto','Huechuraba','Quilicura','Conchalí','Recoleta','Independencia','Renca','El Bosque','La Cisterna','San Miguel','San Ramón','La Pintana','La Granja','San Joaquín','Talagante','Isla de Maipo','Calera de Tango','Buin'],
+  mantCerca:35000,
   mantLejos:40000,
+  instalacion:150000,                 // split hasta 24.000 BTU; 36.000 BTU a cotizar
   // Cuando exista el servidor de reservas (panel + aviso automático a WhatsApp), su URL va aquí:
   api:'https://script.google.com/macros/s/AKfycbxN0-GXZfd1PCnHcq1fcketzNOMbLmep_5gyl2RNrcHU-9ZvENqOSWZUoopRuggwGeZ/exec'
 };

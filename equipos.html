@@ -112,7 +112,7 @@ p{margin:0}a{color:inherit}
 </div></div>
 <main class="wrap">
   <div class="grid" id="grid"></div>
-  <p class="note">Precio del equipo informado por Climatec. La instalación estándar se cobra aparte según la capacidad (incluye soportes, hasta 3 m de cañería de cobre, cableado, enchufe, canaletas, vacío y pruebas). Fotos e ilustraciones referenciales.</p>
+  <p class="note">Precio del equipo informado por Climatec. La instalación estándar se cobra aparte ($150.000 hasta 24.000 BTU; 36.000 BTU a cotizar) y tiene 6 meses de garantía (incluye soportes, hasta 3 m de cañería de cobre, cableado, enchufe, canaletas, vacío y pruebas). Fotos e ilustraciones referenciales.</p>
 </main>
 
 <style>
@@ -152,7 +152,7 @@ function render(){
     return `<article class="eq glass${isRec?' is-rec':''}" style="animation-delay:${Math.min(i,8)*.04}s">
     <div class="ph">${e.tipo==='portatil'?portSVG():e.foto?`<img class="u" src="${esc(e.foto)}" alt="Equipo ${esc(e.marca)} ${esc(e.modelo)} ${miles(e.btu)} BTU" loading="lazy">`:unitSVG(e.btu)}${logo[e.marca]?`<img class="l" src="${esc(logo[e.marca])}" alt="" loading="lazy">`:`<span class="lt">${esc(e.marca)}</span>`}${isRec?'<span class="tag">Recomendado para tu pieza</span>':''}</div>
     <div class="bd"><span class="br">${esc(e.marca)} · ${esc(e.modelo)}</span><h3>${miles(e.btu)} BTU</h3>
-    <ul><li><span>Para piezas de</span><span>${esc(M2[e.btu]||'—')}</span></li><li><span>Tipo</span><span>${e.tipo==='portatil'?'Portátil':'Split muro'}</span></li><li><span>Instalación</span><span>${insTxt(e)}</span></li></ul>
+    <ul><li><span>Para piezas de</span><span>${esc(M2[e.btu]||'—')}</span></li><li><span>Tipo</span><span>${e.tipo==='portatil'?'Portátil':'Split muro'}</span></li><li><span>Instalación</span><span>${insTxt(e)}</span></li><li><span>Garantía de marca</span><span>1 año</span></li></ul>
     <div class="pr"><div><small>Precio equipo</small><b>$${miles(e.precio)}</b></div><button type="button" class="pill" data-i="${EQUIPOS.indexOf(e)}">${e.tipo==='portatil'?'Consultar':'Cotizar'}</button></div></div></article>`}).join(''):'<p class="empty">No hay equipos con ese filtro.</p>';
 }
 $('fBrand').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fB=b.dataset.v;render()});
