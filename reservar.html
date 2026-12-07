@@ -130,7 +130,7 @@ textarea.t{min-height:72px;resize:vertical}
         <div class="row2">
           <label class="f">Nombre<input class="t" id="name" autocomplete="name"></label>
           <label class="f">Teléfono (WhatsApp)<input class="t" id="phone" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label>
-          <label class="f">Correo (te llega la confirmación)<input class="t" id="email" type="email" autocomplete="email" placeholder="nombre@correo.cl"></label>
+          <label class="f">Correo (te llega la confirmación; revisa también spam)<input class="t" id="email" type="email" autocomplete="email" placeholder="nombre@correo.cl"></label>
           <label class="f">Dirección<input class="t" id="addr" autocomplete="street-address"></label>
           <label class="f">Comuna<select class="t" id="comuna"></select></label>
         </div>
@@ -257,7 +257,7 @@ $('go').addEventListener('click',async()=>{
   try{const a=saved();a.push(res);localStorage.setItem('pc_res',JSON.stringify(a))}catch(e){}
   const msg=[`Hola, quiero confirmar mi reserva ${code}.`,'',...r.lines.map(l=>`• ${l[0]}: ${l[1]} (${l[2]})`),`• Fecha: ${res.when}`,`• Nombre: ${res.name}`,`• Teléfono: ${res.phone}`,`• Dirección: ${res.addr}, ${res.comuna}`,res.notes?`• Comentarios: ${res.notes}`:'',`Total estimado: ${clp(r.tot)}${r.quote?' + cotización':''}`].filter(Boolean).join('\n');
   $('code').textContent=code;
-  $('doneTxt').textContent=sent?`${res.when} en ${res.comuna}. Ya recibimos tu solicitud.${res.email?` Te enviamos un correo a ${res.email} y te avisaremos cuando un técnico la confirme.`:` Te escribiremos por WhatsApp al ${res.phone} para confirmar.`}`:`${res.when} en ${res.comuna}. Envíanos el detalle por WhatsApp para confirmar la visita.`;
+  $('doneTxt').textContent=sent?`${res.when} en ${res.comuna}. Ya recibimos tu solicitud.${res.email?` Te enviamos un correo a ${res.email} y te avisaremos cuando un técnico la confirme. Si no lo ves en unos minutos, revisa tu carpeta de spam o promociones.`:` Te escribiremos por WhatsApp al ${res.phone} para confirmar.`}`:`${res.when} en ${res.comuna}. Envíanos el detalle por WhatsApp para confirmar la visita.`;
   $('wa').textContent=sent?'Escribirnos por WhatsApp (opcional)':'Enviar por WhatsApp';
   $('wa').href=waLink(msg);
   $('waTxt').textContent='Si el enlace no abre, escríbenos al '+CFG.phoneTxt+' con tu código.';
