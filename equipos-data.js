@@ -4,8 +4,8 @@ window.PC_EQ=(function(){
   const MARCAS=[
     {n:'Midea',foto:'equipos/midea.webp',logo:'equipos/logo-midea.svg'},
     {n:'Samsung',foto:'equipos/samsung.webp',logo:'equipos/logo-samsung.png'},
-    {n:'Hisense',foto:'',logo:''},
-    {n:'Artik',foto:'',logo:''}
+    {n:'Hisense',foto:'equipos/hisense.webp',logo:'equipos/logo-hisense.png'},
+    {n:'Artik',foto:'equipos/artik.webp',logo:'equipos/logo-artik.png'}
   ];
   // tipo: 'split' | 'portatil'
   const EQUIPOS=[
