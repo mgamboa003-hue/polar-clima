@@ -203,7 +203,7 @@ p{margin:0}a{color:inherit}
       <div class="tabs" role="tablist" id="tabs"></div>
       <div class="panel" role="tabpanel" id="panel"></div>
     </div>
-    <p class="note">Precios de ejemplo para la demo, IVA incluido. Se ajustan según el equipo y la instalación.</p>
+    <p class="note">Valores con IVA incluido. Metros adicionales o trabajos especiales se cotizan aparte.</p>
   </div>
 </section>
 
@@ -213,23 +213,26 @@ p{margin:0}a{color:inherit}
 .logos span{font-size:13px;font-weight:500;color:var(--soft)}
 .logos img{height:clamp(22px,3vw,34px);width:auto;filter:grayscale(1) contrast(1.2);opacity:.7;transition:filter .4s,opacity .4s}
 .logos img:hover{filter:none;opacity:1}
-.tgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.tgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.logos .wm{font-size:clamp(16px,2vw,22px);letter-spacing:.12em;text-transform:uppercase;color:#8d7b67;font-weight:700}
 .tq{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tq:hover{transform:translateY(-6px)}
 .tq .ph{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(160deg,#fbf3e7,#ecdfcd);padding:8%}
 .tq .ph img{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .tq:hover .ph img{transform:scale(1.05)}
-.tq .bd{padding:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tq .bd{padding:18px;display:flex;flex-direction:column;gap:12px}
+.tq .bd>div:last-child{text-align:left!important;display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--rule);padding-top:10px}
+.tq .ph svg{width:100%}
 .tq h3{font-size:22px}.tq small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .tq b{font:500 22px 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap}
 .tcta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
 .tcta p{font-size:15px;color:var(--soft);max-width:520px}
-@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band cat" id="equipos">
   <div class="orb" data-par="-100" style="width:500px;height:500px;right:-120px;top:5%;background:#fdc6b3;opacity:.7"></div>
   <div class="wrap">
-    <div class="svhead"><h2 class="split">Equipos</h2><p class="rv" style="color:var(--soft);opacity:1">Splits inverter frío/calor de 9.000 a 24.000 BTU. Te ayudamos a elegir el tamaño correcto para cada pieza.</p></div>
+    <div class="svhead"><h2 class="split">Equipos</h2><p class="rv" style="color:var(--soft);opacity:1">Equipos de 9.000 a 36.000 BTU de Midea, Samsung, Hisense y Artik. Te ayudamos a elegir el tamaño correcto para cada pieza.</p></div>
     <div class="logos rv" id="logos"><span>Marcas que instalamos</span></div>
     <div class="tgrid" id="tgrid"></div>
     <div class="tcta rv"><p>En el catálogo puedes filtrar por marca y capacidad, y calcular qué equipo necesitas según los m² de la pieza.</p><a class="pill" href="equipos.html">Ver catálogo completo</a></div>
@@ -317,7 +320,8 @@ p{margin:0}a{color:inherit}
   <div class="rv">
     <details><summary>¿Cada cuánto conviene hacer mantención?</summary><p>Una vez al año si el equipo solo enfría en verano. Si también lo usas para calefacción, lo recomendable son dos visitas: antes del verano y antes del invierno.</p></details>
     <details><summary>¿Sirve de verdad para calefaccionar?</summary><p>Sí. Los equipos split con bomba de calor invierten su ciclo y entregan aire caliente. Los modelos inverter funcionan bien en los inviernos de Santiago y consumen bastante menos que una estufa eléctrica para el mismo calor.</p></details>
-    <details><summary>¿Qué incluye la instalación estándar?</summary><p>Hasta 3 metros de cañería de cobre, soportes para la unidad exterior, desagüe, vacío del circuito y puesta en marcha. Metros adicionales, trabajos en altura o canalización especial se cotizan aparte.</p></details>
+    <details><summary>¿Qué incluye la instalación estándar?</summary><p>Soportes metálicos de muro para la unidad exterior, kit de hasta 3 metros de cañería de cobre con aislación, cableado de interconexión, hasta 3 metros de cable de alimentación (3 × 1,5 mm²), enchufe y su conexión, una canaleta de 100 × 50 mm y dos de 20 × 10 mm, vacío del sistema y pruebas de funcionamiento. Metros adicionales o trabajos especiales se cotizan aparte.</p></details>
+    <details><summary>¿El diagnóstico incluye la reparación?</summary><p>No. La visita de diagnóstico cuesta $35.000 y en ella identificamos la falla. Si hay que reparar, te enviamos la cotización aparte para que decidas.</p></details>
     <details><summary>¿Necesito comprar el equipo antes?</summary><p>Puedes comprarlo tú o pedirnos que lo coticemos. Si ya lo tienes, indica marca y capacidad en los comentarios de la reserva.</p></details>
     <details><summary>¿Puedo cambiar o cancelar mi hora?</summary><p>Sí. Responde el mensaje de confirmación por WhatsApp con al menos 24 horas de anticipación y la reagendamos sin costo.</p></details>
     <details><summary>¿Qué medios de pago aceptan?</summary><p>Transferencia, débito y crédito. Emitimos boleta o factura en todos los trabajos.</p></details>
@@ -369,9 +373,9 @@ p{margin:0}a{color:inherit}
 {
 const CFG=window.CFG;
 const SVC=[
-  {k:'ins',t:'Instalación',d:'Montaje de unidad interior y exterior, con canalización y puesta en marcha.',l:['Hasta 3 m de cañería de cobre incluidos','Vacío del circuito y prueba de fugas','Soportes, desagüe y conexión eléctrica'],p:'$149.990',pl:'Desde'},
-  {k:'man',t:'Mantención',d:'Limpieza profunda y revisión técnica para que el equipo enfríe bien y gaste menos.',l:['Lavado de filtros, serpentines y bandeja','Revisión de presiones y consumo eléctrico','Limpieza de unidad exterior y desagüe'],p:'$34.990',pl:'Desde, por equipo'},
-  {k:'rep',t:'Diagnóstico y reparación',d:'Cuando el equipo no enfría, gotea, hace ruido o muestra un código de error.',l:['Revisión completa y presupuesto en la visita','Carga de gas refrigerante','Cambio de capacitores, sensores y placas'],p:'$24.990',pl:'Visita técnica'}
+  {k:'ins',t:'Instalación',d:'Instalación completa de tu split, con materiales incluidos y pruebas de funcionamiento.',l:['Soportes metálicos de muro para la unidad exterior','Kit de hasta 3 m de cañería de cobre con aislación','Cableado de interconexión y hasta 3 m de cable de alimentación (3 × 1,5 mm²)','Enchufe eléctrico y su conexión','1 canaleta de 100 × 50 mm y 2 de 20 × 10 mm','Vacío del sistema y pruebas de funcionamiento'],p:'$149.990',pl:'Desde, según capacidad'},
+  {k:'man',t:'Mantención',d:'Limpieza profunda y revisión técnica para que el equipo enfríe bien y gaste menos.',l:['Lavado de filtros, serpentines y bandeja','Revisión de presiones y consumo eléctrico','Limpieza de unidad exterior y desagüe','Comunas más lejanas (ej. Puente Alto, Vitacura): $40.000 por equipo'],p:'$34.990',pl:'Desde, por equipo'},
+  {k:'rep',t:'Diagnóstico y reparación',d:'Cuando el equipo no enfría, gotea, hace ruido o muestra un código de error.',l:['Revisión completa del equipo y diagnóstico de la falla','Si hay que reparar, se cotiza aparte','Reparaciones habituales: carga de gas, capacitores, sensores y placas'],p:'$35.000',pl:'Visita de diagnóstico'}
 ];
 const VIS={
   ins:'<svg viewBox="0 0 320 240" fill="none" stroke="#fcf6ec" stroke-width="1.4"><rect x="40" y="30" width="240" height="56" rx="12"/><path d="M60 76h200"/><path d="M250 86v40c0 20 10 30 30 30h10" stroke-dasharray="5 6"/><rect x="200" y="150" width="100" height="70" rx="6"/><circle cx="236" cy="185" r="22"/><path d="M236 163v44M214 185h44" opacity=".5"/><path d="M60 120h70M60 136h50" opacity=".5"/></svg>',
@@ -524,9 +528,11 @@ weather();setInterval(weather,600000);wxShow();
 // ===== adelanto de equipos (datos en equipos-data.js) =====
 const EQ=window.PC_EQ;
 if(EQ){
-  $('logos').innerHTML+=EQ.MARCAS.map(m=>`<img src="${esc(m.logo)}" alt="${esc(m.n)}" loading="lazy">`).join('');
-  $('tgrid').innerHTML=EQ.MARCAS.map(m=>{const min=Math.min(...EQ.EQUIPOS.filter(e=>e.marca===m.n).map(e=>e.precio));
-    return `<a class="tq glass lt rv" href="equipos.html#${esc(m.n.toLowerCase())}"><div class="ph"><img src="${esc(m.foto)}" alt="Equipo ${esc(m.n)}" loading="lazy"></div><div class="bd"><div><h3>${esc(m.n)}</h3><small>${esc(m.linea)} · 9.000 a 24.000 BTU</small></div><div style="text-align:right"><small>Desde</small><b>$${EQ.miles(min)}</b></div></div></a>`}).join('');
+  $('logos').innerHTML+=EQ.MARCAS.map(m=>m.logo?`<img src="${esc(m.logo)}" alt="${esc(m.n)}" loading="lazy">`:`<b class="wm">${esc(m.n)}</b>`).join('');
+  const gen=`<svg viewBox="0 0 440 200" aria-hidden="true" style="width:100%;height:auto"><ellipse cx="220" cy="150" rx="170" ry="12" fill="#5a4a3d" opacity=".16"/><rect x="50" y="52" width="340" height="86" rx="16" fill="#fffdf8"/><path d="M60 118h320v10a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8Z" fill="#ddd2c3"/><rect x="78" y="126" width="284" height="3" rx="1.5" fill="#9d8c79"/></svg>`;
+  $('tgrid').innerHTML=EQ.MARCAS.map(m=>{const eqs=EQ.EQUIPOS.filter(e=>e.marca===m.n),min=Math.min(...eqs.map(e=>e.precio)),b=eqs.map(e=>e.btu);
+    const mods=[...new Set(eqs.map(e=>e.modelo))].join(', ');
+    return `<a class="tq glass lt rv" href="equipos.html#${esc(m.n.toLowerCase())}"><div class="ph">${m.foto?`<img src="${esc(m.foto)}" alt="Equipo ${esc(m.n)}" loading="lazy">`:gen}</div><div class="bd"><div><h3>${esc(m.n)}</h3><small>${esc(mods)} · ${EQ.miles(Math.min(...b))} a ${EQ.miles(Math.max(...b))} BTU</small></div><div style="text-align:right"><small>Desde</small><b>$${EQ.miles(min)}</b></div></div></a>`}).join('');
 }
 
 

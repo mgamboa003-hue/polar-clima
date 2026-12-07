@@ -65,9 +65,9 @@ p{margin:0}a{color:inherit}
 <header class="wrap head">
   <a class="crumb" href="index.html">← Volver al inicio</a>
   <h1>Catálogo de equipos</h1>
-  <p>Splits inverter frío/calor con instalación estándar incluida. Si no sabes qué capacidad necesitas, parte por los m² de la pieza.</p>
+  <p>Equipos split y portátiles de Midea, Samsung, Hisense y Artik. Si no sabes qué capacidad necesitas, parte por los m² de la pieza.</p>
   <div class="calc glass">
-    <div><label for="m2">¿Cuántos m² tiene la pieza?</label><div class="m2" id="m2v">18 m²</div><input type="range" id="m2" min="8" max="60" step="1" value="18"></div>
+    <div><label for="m2">¿Cuántos m² tiene la pieza?</label><div class="m2" id="m2v">18 m²</div><input type="range" id="m2" min="8" max="80" step="1" value="18"></div>
     <div class="rec"><small>Capacidad recomendada</small><b id="recB">12.000 BTU</b><small>Referencial. Si la pieza recibe mucho sol, es cocina o tiene techo alto, conviene un tamaño más.</small></div>
   </div>
 </header>
@@ -90,6 +90,8 @@ p{margin:0}a{color:inherit}
 .ph img.u{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .eq:hover .ph img.u{transform:scale(1.05)}
 .ph img.l{position:absolute;right:14px;bottom:12px;height:16px;width:auto;filter:grayscale(1);opacity:.6}
+.ph .lt{position:absolute;right:14px;bottom:10px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8d7b67}
+.ph svg{width:90%;height:auto}
 .tag{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:9999px;background:rgba(46,37,33,.88);color:var(--cream);font-size:12px;font-weight:500}
 .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .br{font-size:13px;font-weight:500;color:var(--soft)}
@@ -97,8 +99,8 @@ p{margin:0}a{color:inherit}
 .bd ul{list-style:none;margin:0;padding:0;font-size:14px}
 .bd li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--rule)}
 .bd li span:last-child{font-weight:500;text-align:right}
-.pr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:8px}
-.pr b{font:500 26px 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap}
+.pr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:8px}
+.pr b{font:500 24px 'Azeret Mono',monospace;letter-spacing:-.07em;white-space:nowrap}
 .pr small{display:block;font-size:12px;color:var(--soft)}
 .empty{grid-column:1/-1;padding:48px;text-align:center;color:var(--soft)}
 .note{font-size:12px;color:var(--soft);padding-bottom:40px}
@@ -110,7 +112,7 @@ p{margin:0}a{color:inherit}
 </div></div>
 <main class="wrap">
   <div class="grid" id="grid"></div>
-  <p class="note">Precios de ejemplo para la demo, equipo más instalación estándar, IVA incluido. Las fotos son referenciales de cada marca.</p>
+  <p class="note">Precio del equipo informado por Climatec. La instalación estándar se cobra aparte según la capacidad (incluye soportes, hasta 3 m de cañería de cobre, cableado, enchufe, canaletas, vacío y pruebas). Fotos e ilustraciones referenciales.</p>
 </main>
 
 <style>
@@ -130,30 +132,36 @@ p{margin:0}a{color:inherit}
 const WHATSAPP=window.CFG.whatsapp;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const {MARCAS,CAPS,EQUIPOS,miles,rec}=window.PC_EQ;
+const {MARCAS,CAPS,EQUIPOS,INS,M2,miles,rec}=window.PC_EQ;
 const logo=Object.fromEntries(MARCAS.map(m=>[m.n,m.logo]));
 $('fab').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, quiero cotizar un equipo de aire acondicionado.');
+const unitSVG=b=>{const w=Math.min(420,260+b/36000*160),x=(440-w)/2;
+  return `<svg viewBox="0 0 440 200" aria-hidden="true"><ellipse cx="220" cy="150" rx="${w/2}" ry="12" fill="#5a4a3d" opacity=".16"/><rect x="${x}" y="52" width="${w}" height="86" rx="16" fill="#fffdf8"/><rect x="${x}" y="52" width="${w}" height="3" rx="1.5" fill="#fff"/><path d="M${x+10} 118h${w-20}v10a8 8 0 0 1-8 8H${x+18}a8 8 0 0 1-8-8Z" fill="#ddd2c3"/><rect x="${x+28}" y="126" width="${w-56}" height="3" rx="1.5" fill="#9d8c79"/><text x="${x+w-34}" y="86" text-anchor="middle" font-family="Azeret Mono,monospace" font-size="12" fill="#9d8c79">22°</text></svg>`};
+const portSVG=()=>`<svg viewBox="0 0 440 200" aria-hidden="true"><ellipse cx="220" cy="186" rx="70" ry="9" fill="#5a4a3d" opacity=".16"/><rect x="170" y="22" width="100" height="160" rx="16" fill="#fffdf8"/><rect x="186" y="40" width="68" height="34" rx="6" fill="#eee5d8"/><path d="M186 92h68M186 104h68M186 116h68M186 128h68" stroke="#ddd2c3" stroke-width="4" stroke-linecap="round"/><circle cx="196" cy="182" r="5" fill="#9d8c79"/><circle cx="244" cy="182" r="5" fill="#9d8c79"/></svg>`;
+const insTxt=e=>e.tipo==='portatil'?'No requiere':(+INS[e.btu]?'Desde $'+miles(+INS[e.btu]):'A cotizar');
 
 let fB='Todas',fC='Todas',recBtu=12000;
 const h=location.hash.slice(1).toLowerCase();const hb=MARCAS.find(m=>m.n.toLowerCase()===h);if(hb)fB=hb.n;
 
 const chips=(el,lab,arr,cur)=>{el.innerHTML=`<span>${lab}</span>`+['Todas',...arr].map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${typeof v==='number'?miles(v):esc(v)}</button>`).join('')};
 function render(){
-  chips($('fBrand'),'Marca',MARCAS.map(m=>m.n),fB);chips($('fCap'),'BTU',CAPS.map(c=>c.b),fC);
-  const list=EQUIPOS.filter(e=>(fB==='Todas'||e.marca===fB)&&(fC==='Todas'||e.btu===+fC));
+  chips($('fBrand'),'Marca',MARCAS.map(m=>m.n),fB);chips($('fCap'),'BTU',CAPS,fC);
+  const list=EQUIPOS.filter(e=>(fB==='Todas'||e.marca===fB)&&(fC==='Todas'||e.btu===+fC)).sort((a,b)=>a.btu-b.btu||a.precio-b.precio);
   $('count').textContent=list.length+(list.length===1?' equipo':' equipos');
-  $('grid').innerHTML=list.length?list.map((e,i)=>`<article class="eq glass${e.btu===recBtu?' is-rec':''}" style="animation-delay:${Math.min(i,8)*.04}s">
-    <div class="ph"><img class="u" src="${esc(e.foto)}" alt="Equipo ${esc(e.marca)} ${miles(e.btu)} BTU" loading="lazy"><img class="l" src="${esc(logo[e.marca])}" alt="" loading="lazy">${e.btu===recBtu?'<span class="tag">Recomendado para tu pieza</span>':''}</div>
-    <div class="bd"><span class="br">${esc(e.marca)} · ${esc(e.linea)}</span><h3>${miles(e.btu)} BTU</h3>
-    <ul><li><span>Para piezas de</span><span>${esc(e.m2)}</span></li><li><span>Tecnología</span><span>Inverter</span></li><li><span>Instalación estándar</span><span>Incluida</span></li></ul>
-    <div class="pr"><div><small>Equipo + instalación</small><b>$${miles(e.precio)}</b></div><button type="button" class="pill" data-m="${esc(e.marca)}" data-b="${e.btu}">Cotizar</button></div></div></article>`).join(''):'<p class="empty">No hay equipos con ese filtro.</p>';
+  $('grid').innerHTML=list.length?list.map((e,i)=>{const isRec=e.btu===recBtu&&e.tipo!=='portatil';
+    return `<article class="eq glass${isRec?' is-rec':''}" style="animation-delay:${Math.min(i,8)*.04}s">
+    <div class="ph">${e.tipo==='portatil'?portSVG():e.foto?`<img class="u" src="${esc(e.foto)}" alt="Equipo ${esc(e.marca)} ${esc(e.modelo)} ${miles(e.btu)} BTU" loading="lazy">`:unitSVG(e.btu)}${logo[e.marca]?`<img class="l" src="${esc(logo[e.marca])}" alt="" loading="lazy">`:`<span class="lt">${esc(e.marca)}</span>`}${isRec?'<span class="tag">Recomendado para tu pieza</span>':''}</div>
+    <div class="bd"><span class="br">${esc(e.marca)} · ${esc(e.modelo)}</span><h3>${miles(e.btu)} BTU</h3>
+    <ul><li><span>Para piezas de</span><span>${esc(M2[e.btu]||'—')}</span></li><li><span>Tipo</span><span>${e.tipo==='portatil'?'Portátil':'Split muro'}</span></li><li><span>Instalación</span><span>${insTxt(e)}</span></li></ul>
+    <div class="pr"><div><small>Precio equipo</small><b>$${miles(e.precio)}</b></div><button type="button" class="pill" data-i="${EQUIPOS.indexOf(e)}">${e.tipo==='portatil'?'Consultar':'Cotizar'}</button></div></div></article>`}).join(''):'<p class="empty">No hay equipos con ese filtro.</p>';
 }
 $('fBrand').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fB=b.dataset.v;render()});
 $('fCap').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fC=b.dataset.v;render()});
-function calc(){const m=+$('m2').value;$('m2v').textContent=m+' m²';recBtu=rec(m);$('recB').textContent=m>45?'24.000+ BTU':miles(recBtu)+' BTU'}
+function calc(){const m=+$('m2').value;$('m2v').textContent=m+' m²';recBtu=rec(m);$('recB').textContent=miles(recBtu)+' BTU'+(m>60?' o más':'')}
 $('m2').addEventListener('input',()=>{calc();fC=String(recBtu);render()});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;
-  try{localStorage.setItem('pc_pick',JSON.stringify({svc:'ins',marca:b.dataset.m,btu:+b.dataset.b}))}catch(err){}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const q=EQUIPOS[+b.dataset.i];
+  if(q.tipo==='portatil'){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(`Hola, quiero consultar por el equipo ${q.marca} ${q.modelo} ${miles(q.btu)} BTU ($${miles(q.precio)}).`),'_blank','noopener');return}
+  try{localStorage.setItem('pc_pick',JSON.stringify({svc:'ins',marca:q.marca,modelo:q.modelo,btu:q.btu,precio:q.precio}))}catch(err){}
   location.href='reservar.html'});
 calc();render();
 }
