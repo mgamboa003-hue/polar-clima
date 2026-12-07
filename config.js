@@ -4,7 +4,7 @@ window.CFG={
   lema:'Climatización & Confort',
   whatsapp:'56957123501',
   phoneTxt:'+56 9 5712 3501',
-  email:'',                           // correo de contacto visible en la web (vacío = no se muestra),
+  email:'climatec.chilespa@gmail.com', // correo de contacto visible en la web (vacío = no se muestra)
   horario:'Lunes a sábado, 08:00 – 18:00',
   slots:['08:00','10:00','12:00','14:00','16:00'],
   daysAhead:14,                       // días mostrados (domingos excluidos)
