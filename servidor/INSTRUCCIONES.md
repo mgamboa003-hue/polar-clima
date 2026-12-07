@@ -10,12 +10,14 @@ Tiempo: unos 15 minutos. Todo es gratis con una cuenta de Google (ideal: la del 
 ## 2. Configurar claves
 En Apps Script: ícono de engranaje **Configuración del proyecto → Propiedades de la secuencia de comandos → Agregar propiedad**:
 
-| Propiedad | Valor |
-|---|---|
-| `PANEL_KEY` | una clave para entrar al panel (inventa una segura) |
-| `NOTIFY_EMAIL` | correo que recibe cada reserva (opcional) |
-| `CALLMEBOT_PHONE` | celular del dueño, ej. `+56912345678` (opcional, paso 4) |
-| `CALLMEBOT_KEY` | apikey de CallMeBot (opcional, paso 4) |
+Escribe los nombres tal cual, en mayúsculas y **sin comillas**. Agrega solo las que vayas a usar:
+
+- **PANEL_KEY** → la clave para entrar al panel (obligatoria; que sea larga)
+- **NOTIFY_EMAIL** → correo que recibe cada reserva (opcional; si no la agregas, llegan al Gmail dueño del script)
+- **CALLMEBOT_PHONE** → celular del dueño, por ejemplo +56912345678 (opcional, paso 4)
+- **CALLMEBOT_KEY** → el apikey que entrega CallMeBot (opcional, paso 4)
+
+Importante: el valor debe ser el dato real. No dejes textos de ejemplo como valor.
 
 ## 3. Publicar
 1. Arriba en el editor elige la función **probarAviso** y presiona **Ejecutar**. Google pedirá permisos: acéptalos (es tu propio script). Debe llegarte un correo de prueba.
