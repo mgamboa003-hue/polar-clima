@@ -19,7 +19,7 @@ window.CFG={
   mantLejos:40000,
   instalacion:150000,                 // split hasta 24.000 BTU; 36.000 BTU a cotizar
   // Cuando exista el servidor de reservas (panel + aviso automático a WhatsApp), su URL va aquí:
-  api:'https://script.google.com/macros/s/AKfycbxN0-GXZfd1PCnHcq1fcketzNOMbLmep_5gyl2RNrcHU-9ZvENqOSWZUoopRuggwGeZ/exec'
+  api:'https://script.google.com/macros/s/AKfycbyGW3_BGfVZq2ewaEW31Wm3DAkpD17ElwXKn9slyY10YnCwiaKqnT43OM5cOx52Cqd3/exec'
 };
 
 // Registro de visitas (solo funciona cuando CFG.api tiene la URL del servidor)
