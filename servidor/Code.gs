@@ -98,13 +98,16 @@ function doPost(e) {
 
 // ---------- Avisos al negocio ----------
 function avisar_(d) {
+  const panel = SITE + 'panel.html#' + encodeURIComponent(d.codigo);
+  const wa = 'https://wa.me/' + d.telefono.replace(/\D/g, '');
   const txt = '🔔 *Nueva reserva ' + d.codigo + '*\n' +
     '📅 ' + d.cuando + '\n' +
     '🛠 ' + d.servicios.split(' | ').join('\n🛠 ') + '\n' +
     '💲 ' + d.total + '\n' +
     '👤 ' + d.nombre + ' · ' + d.telefono + '\n' +
     '📍 ' + d.direccion + (d.notas ? '\n📝 ' + d.notas : '') + '\n' +
-    'Responder al cliente: https://wa.me/' + d.telefono.replace(/\D/g, '');
+    '✅ Confirmar o cancelar: ' + panel + '\n' +
+    '💬 Responder al cliente: ' + wa;
   const pr = props_();
   // WhatsApp (CallMeBot)
   const phone = pr.getProperty('CALLMEBOT_PHONE'), key = pr.getProperty('CALLMEBOT_KEY');
@@ -113,10 +116,21 @@ function avisar_(d) {
       UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(phone) + '&apikey=' + encodeURIComponent(key) + '&text=' + encodeURIComponent(txt), { muteHttpExceptions: true });
     } catch (err) { console.warn('WhatsApp no enviado: ' + err); }
   }
-  // Correo (siempre)
+  // Correo (siempre), con botones
+  const filas = [['Fecha', d.cuando], ['Servicio', String(d.servicios).split(' | ').map(esc_).join('<br>')], ['Total estimado', esc_(d.total)], ['Cliente', esc_(d.nombre) + '<br>' + esc_(d.telefono)], ['Dirección', esc_(d.direccion)]]
+    .concat(d.notas ? [['Comentarios', esc_(d.notas)]] : [])
+    .map(f => '<tr><td style="padding:8px 0;color:#6b5e56;font-size:13px;width:120px;vertical-align:top">' + f[0] + '</td><td style="padding:8px 0;font-size:14px">' + (f[0] === 'Fecha' ? esc_(f[1]) : f[1]) + '</td></tr>').join('');
+  const btn = (href, label, bg, fg) => '<a href="' + href + '" style="display:inline-block;margin:6px 8px 0 0;padding:12px 20px;border-radius:20px;background:' + bg + ';color:' + fg + ';font-size:14px;font-weight:600;text-decoration:none">' + label + '</a>';
+  const html = '<div style="background:#fcf6ec;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#2e2521">' +
+    '<div style="max-width:520px;margin:0 auto;background:#fffaf3;border:1px solid #e2d9cd;border-radius:10px;padding:24px">' +
+    '<p style="font-size:13px;color:#6b5e56;margin:0">Nueva reserva · ' + esc_(d.codigo) + '</p>' +
+    '<h1 style="font-size:22px;font-weight:600;margin:6px 0 14px">' + esc_(d.cuando) + '</h1>' +
+    '<table style="width:100%;border-top:1px solid #e2d9cd;border-collapse:collapse">' + filas + '</table>' +
+    '<div style="margin-top:18px">' + btn(panel, 'Confirmar o cancelar en el panel', '#2e2521', '#fcf6ec') + btn(wa, 'Responder por WhatsApp', '#25d366', '#08331a') + '</div>' +
+    '</div></div>';
   try {
     const to = pr.getProperty('NOTIFY_EMAIL') || Session.getEffectiveUser().getEmail();
-    MailApp.sendEmail({ to, subject: 'Nueva reserva ' + d.codigo + ' · ' + d.cuando, body: txt.replace(/\*/g, '') });
+    MailApp.sendEmail({ to, subject: 'Nueva reserva ' + d.codigo + ' · ' + d.cuando, body: txt.replace(/\*/g, ''), htmlBody: html, name: MARCA });
   } catch (err) { console.warn('Correo no enviado: ' + err); }
 }
 

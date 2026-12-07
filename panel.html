@@ -222,7 +222,9 @@ $('rs').addEventListener('change',async e=>{const s=e.target.closest('select');i
   reservas();
 });
 
-function enter(){$('login').hidden=true;$('dash').classList.add('on');$('tools').hidden=false;$('banner').hidden=!demo;clearInterval(timer);if(!demo)timer=setInterval(load,60000)}
+function focusHash(){const c=decodeURIComponent(location.hash.slice(1));if(!c||!data)return;filt='Todas';$('q').value=c;reservas();const r=document.querySelector('#rs .r');if(r){r.style.background='#fdf0c7';r.scrollIntoView({behavior:'smooth',block:'center'})}}
+window.addEventListener('hashchange',focusHash);
+function enter(){$('login').hidden=true;$('dash').classList.add('on');$('tools').hidden=false;$('banner').hidden=!demo;clearInterval(timer);setTimeout(focusHash,50);if(!demo)timer=setInterval(load,60000)}
 function logout(){key='';try{sessionStorage.removeItem('pc_panel')}catch(e){}clearInterval(timer);$('dash').classList.remove('on');$('login').hidden=false;$('tools').hidden=true}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();key=$('key').value;$('loginErr').textContent='';
   if(await load()){try{sessionStorage.setItem('pc_panel',key)}catch(err){}enter()}});
