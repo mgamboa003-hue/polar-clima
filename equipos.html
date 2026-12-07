@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equipos · Polar Clima</title>
+<title>Equipos · Climatec</title>
+<link rel="icon" type="image/png" href="marca/favicon.png">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -33,15 +35,17 @@ p{margin:0}a{color:inherit}
 <style>
 .nav{position:sticky;top:0;z-index:40;background:rgba(252,246,236,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(46,37,33,.1)}
 .nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.logo .iso{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px rgba(46,37,33,.12);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.logo:hover .iso{transform:rotate(180deg)}
 .links{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
 .links a{text-decoration:none}.links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 @media(max-width:900px){.links{display:none}.nav .pill{margin-left:auto}}
 </style>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 1v20M2.3 6l17.4 10M19.7 6 2.3 16"/><circle cx="11" cy="11" r="3"/></svg>Polar Clima</a>
+  <a class="logo" href="index.html"><img class="iso" src="marca/isotipo.png" alt="" width="32" height="32"><span>Climatec</span></a>
   <div class="links"><a href="index.html#servicios">Servicios</a><a href="equipos.html" aria-current="page">Equipos</a><a href="index.html#planes">Planes</a><a href="index.html#faq">Preguntas</a></div>
-  <a class="pill" href="index.html#reservar">Reservar hora</a>
+  <a class="pill" href="reservar.html">Reservar hora</a>
 </div></nav>
 
 <style>
@@ -116,13 +120,14 @@ p{margin:0}a{color:inherit}
 .foot .pill{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .wafab{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:100%;background:var(--ink);border:1px solid rgba(252,246,236,.5);display:grid;place-items:center}
 </style>
-<footer class="foot"><div class="wrap"><p>¿Dudas con la capacidad? Escríbenos y te ayudamos a elegir.</p><a class="pill" href="index.html#reservar">Reservar visita técnica</a></div></footer>
+<footer class="foot"><div class="wrap"><p>¿Dudas con la capacidad? Escríbenos y te ayudamos a elegir.</p><a class="pill" href="reservar.html">Reservar visita técnica</a></div></footer>
 <a class="wafab" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fcf6ec"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
+<script src="config.js"></script>
 <script src="equipos-data.js"></script>
 <script>
 {
-const WHATSAPP='56900000000'; // mismo número de ejemplo que index.html
+const WHATSAPP=window.CFG.whatsapp;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const {MARCAS,CAPS,EQUIPOS,miles,rec}=window.PC_EQ;
@@ -148,8 +153,8 @@ $('fCap').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)r
 function calc(){const m=+$('m2').value;$('m2v').textContent=m+' m²';recBtu=rec(m);$('recB').textContent=m>45?'24.000+ BTU':miles(recBtu)+' BTU'}
 $('m2').addEventListener('input',()=>{calc();fC=String(recBtu);render()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;
-  try{localStorage.setItem('pc_pick',JSON.stringify({marca:b.dataset.m,btu:+b.dataset.b}))}catch(err){}
-  location.href='index.html#reservar'});
+  try{localStorage.setItem('pc_pick',JSON.stringify({svc:'ins',marca:b.dataset.m,btu:+b.dataset.b}))}catch(err){}
+  location.href='reservar.html'});
 calc();render();
 }
 </script>

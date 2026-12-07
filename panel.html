@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Climatec</title>
+<link rel="icon" type="image/png" href="marca/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Panel interno — mismo sistema visual que el sitio (crema + espresso, Manrope + Azeret Mono) */
+:root{color-scheme:light;--cream:#fcf6ec;--ink:#2e2521;--rule:#e2d9cd;--sand:#f4e8d7;--soft:#6b5e56;--ok:#3f7d58;--new:#b4561e;--off:#9a8f86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:'Azeret Mono',monospace;letter-spacing:-.06em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:500 14px Manrope,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.card{background:#fffaf3;border:1px solid var(--rule);border-radius:10px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@keyframes pin{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(252,246,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:50%}
+.brand small{font-size:13px;color:var(--soft);font-weight:400}
+.top .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.upd{font-size:12px;color:var(--soft)}
+@media(max-width:600px){.upd,.brand small{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="marca/isotipo.png" alt="">Climatec <small>· Panel</small></a>
+  <div class="sp" id="tools" hidden><span class="upd" id="upd"></span><button class="btn ghost" id="refresh" type="button">Actualizar</button><button class="btn ghost" id="logout" type="button">Salir</button></div>
+</div></header>
+
+<style>
+.login{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px}
+.login[hidden]{display:none}
+.login form{width:min(380px,100%);padding:32px;display:flex;flex-direction:column;gap:16px;animation:pin .6s cubic-bezier(.2,.8,.2,1)}
+.login img{width:72px;height:72px;border-radius:50%}
+.login h1{font-size:30px}
+.login input{min-height:46px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 16px Manrope,sans-serif;color:var(--ink)}
+.login input:focus{outline:none;border-bottom-width:2px}
+.login .err{color:var(--new);font-size:14px;min-height:20px}
+.demo{font-size:13px;color:var(--soft)}
+</style>
+<section class="login" id="login">
+  <form class="card" id="loginForm">
+    <img src="marca/logo-climatec.png" alt="Climatec">
+    <h1>Panel de reservas</h1>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--soft)">Clave del panel<input type="password" id="key" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="demo" id="demoNote" hidden>El servidor aún no está conectado. Entra con cualquier clave para ver el panel con datos de ejemplo.</p>
+  </form>
+</section>
+
+<style>
+.dash{padding-top:28px;padding-bottom:64px;display:none}
+.dash.on{display:block;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+.banner{padding:12px 16px;border-radius:10px;background:#fdf0c7;font-size:14px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi{padding:16px}
+.kpi small{display:block;font-size:12px;color:var(--soft);font-weight:500}
+.kpi b{display:block;font:500 34px/1.1 'Azeret Mono',monospace;letter-spacing:-.07em;margin-top:6px}
+.kpi.hl{background:var(--ink);color:var(--cream);border-color:var(--ink)}.kpi.hl small{color:rgba(252,246,236,.7)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:28px}}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr)}}
+.box{padding:20px}
+.box h2{font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.box h2 small{font-size:12px;color:var(--soft);font-weight:400}
+.bars{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--rule)}
+.bars div{flex:1;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px;position:relative;transition:opacity .2s}
+.bars div.wk{background:#8d7b67}
+.bars div:hover{opacity:.75}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);font-size:11px;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);margin-top:6px}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{font-size:14px}
+.li .t{display:flex;justify-content:space-between;gap:10px}
+.li .t span:last-child{font-family:'Azeret Mono',monospace;letter-spacing:-.05em}
+.li .m{height:6px;border-radius:9999px;background:var(--sand);margin-top:5px;overflow:hidden}
+.li .m i{display:block;height:100%;background:var(--ink);border-radius:9999px}
+.empty{color:var(--soft);font-size:14px}
+</style>
+<main class="dash wrap" id="dash">
+  <div class="banner" id="banner" hidden>Datos de ejemplo: el servidor todavía no está conectado (falta la dirección en <code>config.js</code>).</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="row">
+    <section class="card box"><h2>Visitas por día <small>últimos 30 días · los fines de semana en tono más claro</small></h2><div class="bars" id="bars"></div><div class="axis" id="axis"></div></section>
+    <section class="card box"><h2>De dónde llegan</h2><div class="list" id="orig"></div><h2 style="margin-top:22px">Páginas más vistas</h2><div class="list" id="pages"></div></section>
+  </div>
+
+<style>
+.resbox{margin-top:12px}
+.rhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;border-radius:9999px;border:1px solid var(--rule);background:transparent;font:500 13px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.search{min-height:38px;padding:0 14px;border-radius:9999px;border:1px solid var(--rule);background:#fff;font:400 14px Manrope,sans-serif;width:min(260px,100%)}
+.rs{display:flex;flex-direction:column}
+.r{display:grid;grid-template-columns:110px minmax(0,1.4fr) minmax(0,1.6fr) 120px 150px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);font-size:14px}
+.r .when b{display:block;font:500 18px 'Azeret Mono',monospace;letter-spacing:-.06em}
+.r .when small,.r small{color:var(--soft);font-size:12px}
+.r .who b{font-weight:500}
+.r .who a{font-size:13px}
+.r .tot{font-family:'Azeret Mono',monospace;letter-spacing:-.05em;text-align:right;white-space:nowrap}
+.r select{width:100%;min-height:38px;border-radius:20px;border:1px solid var(--rule);padding:0 12px;font:500 13px Manrope,sans-serif;background:#fff}
+.r select[data-e=Nueva]{border-color:var(--new);color:var(--new)}
+.r select[data-e=Confirmada]{border-color:var(--ok);color:var(--ok)}
+.r select[data-e=Cancelada]{color:var(--off)}
+.r.past{opacity:.6}
+@media(max-width:900px){.r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}.r .svc{grid-column:1/-1}.r .tot{text-align:left}}
+</style>
+  <section class="card box resbox">
+    <div class="rhead"><h2 style="margin:0">Reservas</h2>
+      <div class="filters" id="rf"></div>
+      <input class="search" id="q" type="search" placeholder="Buscar nombre, comuna o código">
+    </div>
+    <div class="rs" id="rs"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const CFG=window.CFG;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const ESTADOS=['Nueva','Confirmada','Realizada','Cancelada'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseYmd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const today=ymd(new Date());
+const demo=!CFG.api;
+let key='',data=null,filt='Próximas',timer=null;
+
+// ----- datos de ejemplo (solo cuando no hay servidor) -----
+function sample(){
+  const porDia={},porPagina={'index.html':0,'equipos.html':0,'reservar.html':0},porOrigen={'Directo':0,'google.com':0,'instagram.com':0,'l.facebook.com':0};
+  let total=0,movil=0;
+  for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const n=Math.round(18+12*Math.sin(i/4)+(d.getDay()%6===0?-6:4)+((i*7)%5));porDia[ymd(d)]=n;total+=n;movil+=Math.round(n*.68)}
+  porPagina['index.html']=Math.round(total*.62);porPagina['equipos.html']=Math.round(total*.23);porPagina['reservar.html']=total-porPagina['index.html']-porPagina['equipos.html'];
+  porOrigen['Directo']=Math.round(total*.41);porOrigen['google.com']=Math.round(total*.33);porOrigen['instagram.com']=Math.round(total*.18);porOrigen['l.facebook.com']=total-porOrigen['Directo']-porOrigen['google.com']-porOrigen['instagram.com'];
+  const nombres=['Camila Rojas','Felipe Muñoz','Daniela Soto','Javier Pérez','Valentina Díaz','Matías González'];
+  const svc=['Instalación: 1 × Split muro 9.000 – 12.000 BTU ($149.990)','Mantención: 2 × Split muro hasta 12.000 BTU ($69.980)','Diagnóstico: Visita técnica ($24.990)'];
+  const reservas=nombres.map((n,i)=>{const d=new Date();d.setDate(d.getDate()+i-2);return{registrada:ymd(new Date())+' 10:1'+i,codigo:'PC-DEMO'+i,fecha:ymd(d),hora:CFG.slots[i%CFG.slots.length],servicios:svc[i%3],total:['$149.990','$69.980','$24.990'][i%3],nombre:n,telefono:'+56 9 0000 000'+i,direccion:'Calle Ejemplo '+(100+i),comuna:CFG.comunas[i],notas:'',estado:i<2?'Realizada':i===2?'Confirmada':'Nueva'}});
+  return{ok:true,visitas:{porDia,porPagina,porOrigen,movil,total30:total},reservas};
+}
+
+async function load(){
+  if(demo){data=data||sample();render();return true}
+  try{
+    const r=await fetch(CFG.api+'?action=panel&key='+encodeURIComponent(key));const j=await r.json();
+    if(!j.ok){if(j.error==='clave'){logout();$('loginErr').textContent='Clave incorrecta.'}return false}
+    data=j;render();return true;
+  }catch(e){$('upd').textContent='Sin conexión con el servidor';return false}
+}
+
+function kpis(){
+  const v=data.visitas,pd=v.porDia;let d7=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);d7+=pd[ymd(d)]||0}
+  const rs=data.reservas,nuevas=rs.filter(r=>r.estado==='Nueva').length;
+  const lim=new Date();lim.setDate(lim.getDate()+7);const prox=rs.filter(r=>r.fecha>=today&&r.fecha<=ymd(lim)&&r.estado!=='Cancelada').length;
+  const k=[['Por confirmar',nuevas,1],['Próximos 7 días',prox],['Visitas hoy',pd[today]||0],['Visitas 7 días',d7],['Visitas 30 días',v.total30],['Desde celular',(v.total30?Math.round(v.movil/v.total30*100):0)+'%']];
+  $('kpis').innerHTML=k.map(x=>`<div class="card kpi${x[2]?' hl':''}"><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('');
+}
+function bars(){
+  const pd=data.visitas.porDia,days=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  const max=Math.max(1,...days.map(d=>pd[ymd(d)]||0));
+  $('bars').innerHTML=days.map(d=>{const n=pd[ymd(d)]||0;return `<div class="${d.getDay()%6===0?'wk':''}" style="height:${n/max*100}%" data-t="${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}: ${n}"></div>`}).join('');
+  const f=days[0],l=days[29];$('axis').innerHTML=`<span>${f.getDate()} ${MN[f.getMonth()]}</span><span>hoy</span>`;
+}
+function list(el,obj,label){
+  const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,6),max=Math.max(1,...e.map(x=>x[1]));
+  $(el).innerHTML=e.length?e.map(([k,n])=>`<div class="li"><div class="t"><span>${esc(label(k))}</span><span>${n}</span></div><div class="m"><i style="width:${n/max*100}%"></i></div></div>`).join(''):'<p class="empty">Aún no hay visitas.</p>';
+}
+const pageName=k=>({'index.html':'Inicio','equipos.html':'Catálogo de equipos','reservar.html':'Reservar hora','':'Inicio'}[k]||k);
+const origName=k=>({'Directo':'Directo o WhatsApp','google.com':'Google','www.google.com':'Google','instagram.com':'Instagram','l.instagram.com':'Instagram','l.facebook.com':'Facebook','m.facebook.com':'Facebook'}[k]||k);
+
+function reservas(){
+  const F={'Próximas':r=>r.fecha>=today&&r.estado!=='Cancelada','Por confirmar':r=>r.estado==='Nueva','Todas':()=>true,'Canceladas':r=>r.estado==='Cancelada'};
+  $('rf').innerHTML=Object.keys(F).map(k=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k===filt}">${k}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  let rs=data.reservas.filter(F[filt]).filter(r=>!q||[r.nombre,r.comuna,r.codigo,r.telefono].join(' ').toLowerCase().includes(q));
+  if(filt==='Próximas'||filt==='Por confirmar')rs=rs.slice().sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  $('rs').innerHTML=rs.length?rs.map(r=>{const d=parseYmd(r.fecha),wa='https://wa.me/'+String(r.telefono).replace(/\D/g,'');
+    return `<div class="r${r.fecha<today?' past':''}">
+      <div class="when"><b>${esc(r.hora)}</b><small>${DN[d.getDay()]||''} ${d.getDate()||''} ${MN[d.getMonth()]||''}</small></div>
+      <div class="who"><b>${esc(r.nombre)}</b><br><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(r.telefono)}</a><br><small>${esc(r.direccion)}${r.comuna?', '+esc(r.comuna):''}</small></div>
+      <div class="svc">${esc(r.servicios).split(' | ').join('<br>')}${r.notas?`<br><small>📝 ${esc(r.notas)}</small>`:''}<br><small>${esc(r.codigo)}</small></div>
+      <div class="tot">${esc(r.total)}</div>
+      <div><select data-c="${esc(r.codigo)}" data-e="${esc(r.estado)}" aria-label="Estado de ${esc(r.codigo)}">${ESTADOS.map(e=>`<option${e===r.estado?' selected':''}>${e}</option>`).join('')}</select></div>
+    </div>`}).join(''):'<p class="empty" style="padding:18px 0">No hay reservas en esta vista.</p>';
+}
+function render(){kpis();bars();list('orig',data.visitas.porOrigen,origName);list('pages',data.visitas.porPagina,pageName);reservas();const n=new Date();$('upd').textContent='Actualizado '+pad(n.getHours())+':'+pad(n.getMinutes())}
+
+$('rf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;reservas()});
+$('q').addEventListener('input',reservas);
+$('rs').addEventListener('change',async e=>{const s=e.target.closest('select');if(!s)return;const c=s.dataset.c,est=s.value;
+  const r=data.reservas.find(x=>x.codigo===c);if(r)r.estado=est;s.dataset.e=est;kpis();
+  if(!demo){try{const res=await fetch(CFG.api+'?action=estado&key='+encodeURIComponent(key)+'&codigo='+encodeURIComponent(c)+'&estado='+encodeURIComponent(est));const j=await res.json();if(!j.ok)throw 0}catch(err){$('upd').textContent='No se pudo guardar el estado';load()}}
+});
+
+function enter(){$('login').hidden=true;$('dash').classList.add('on');$('tools').hidden=false;$('banner').hidden=!demo;clearInterval(timer);if(!demo)timer=setInterval(load,60000)}
+function logout(){key='';try{sessionStorage.removeItem('pc_panel')}catch(e){}clearInterval(timer);$('dash').classList.remove('on');$('login').hidden=false;$('tools').hidden=true}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();key=$('key').value;$('loginErr').textContent='';
+  if(await load()){try{sessionStorage.setItem('pc_panel',key)}catch(err){}enter()}});
+$('refresh').addEventListener('click',load);
+$('logout').addEventListener('click',logout);
+$('demoNote').hidden=!demo;
+try{const k=sessionStorage.getItem('pc_panel');if(k){key=k;load().then(ok=>{if(ok)enter()})}}catch(e){}
+}
+</script>
+</body>
+</html>
